@@ -43,9 +43,30 @@ Uplus-Lyrictraining/
 
 Bạn chỉ cần làm bước này **1 lần duy nhất** trên máy tính mới:
 
-### Bước 1: Cài đặt công cụ cần thiết
-- Đảm bảo máy đã cài **Git** (kiểm tra bằng lệnh `git --version`).
-- Đã được cấp quyền truy cập (Collaborator) vào repo GitHub `Uplusenglish/Uplus-Lyrictraining`.
+### Bước 1: Cài đặt Git & Cấp quyền GitHub
+1. **Kiểm tra máy đã có Git chưa:** Mở CMD / PowerShell và gõ:
+   ```powershell
+   git --version
+   ```
+   - Nếu hiện số phiên bản (ví dụ `git version 2.xx.x`) → Máy đã có sẵn Git, chuyển sang Bước 2.
+   - Nếu báo lỗi `'git' is not recognized...` → Cài Git (chỉ mất ~1 phút) bằng **1 trong 2 cách**:
+     - **Cách nhanh (Windows 10/11):** Chạy lệnh sau trong CMD / PowerShell:
+       ```powershell
+       winget install --id Git.Git -e --source winget
+       ```
+     - **Cách thủ công:** Tải bộ cài tại [git-scm.com/downloads](https://git-scm.com/downloads), mở file cài đặt và bấm **Next** đến khi hoàn tất.
+   - Cài xong **tắt cửa sổ CMD/PowerShell rồi mở lại** để lệnh `git` có hiệu lực.
+
+2. **Đăng nhập / Cấp quyền truy cập repo GitHub (`Uplusenglish/Uplus-Lyrictraining`):**
+   - **Nếu máy chưa từng dùng GitHub:** Khi chạy `git push` lần đầu, cửa sổ trình duyệt sẽ hiện ra → đăng nhập bằng tài khoản GitHub của trung tâm (`upload10.uplus@gmail.com`).
+
+> [!IMPORTANT]
+> **Ngoại lệ — Nếu máy bạn đã đăng nhập sẵn tài khoản GitHub cá nhân từ trước:**  
+> Để không bị lỗi từ chối quyền (`403 Permission denied`) khi đẩy bài mà vẫn giữ nguyên tài khoản cá nhân của bạn:
+> 1. Mở trình duyệt (hoặc tab ẩn danh), đăng nhập GitHub bằng tài khoản của trung tâm: **`upload10.uplus@gmail.com`**.
+> 2. Vào repo `Uplusenglish/Uplus-Lyrictraining` → chọn **Settings** → **Collaborators** → bấm **Add people**.
+> 3. Nhập username/email tài khoản GitHub cá nhân của bạn để tự mời mình làm **Collaborator**.
+> 4. Vào email hoặc thông báo trên tài khoản GitHub cá nhân bấm **Accept invitation** là xong — từ đó bạn `git push` bình thường bằng chính tài khoản cá nhân!
 
 ### Bước 2: Tải dự án từ GitHub về máy (Clone)
 Mở Terminal / PowerShell tại thư mục bạn muốn lưu dự án và chạy:
