@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- 1. THAY ĐỔI TIÊU ĐỀ BÀI HỌC TẠI ĐÂY -->
+  <title>The impact of plastic</title>
+  <style>
+    :root {
+      --primary-accent:   #B8D7F5;
+      --secondary-accent: #FBD1DC;
+      --bg-card:          #E4EFFC;
+      --highlight:        #FCE2E9;
+      --text-main:        #2D3748;
+      --text-muted:       #718096;
+      --success:          #48BB78;
+      --warning:          #ED8936;
+      --danger:           #F56565;
+      --white:            #FFFFFF;
+      --bg-body:          #F7FAFC;
+      --radius-sm:        8px;
+      --radius-md:        16px;
+      --radius-lg:        24px;
+      --shadow-soft:      0 4px 15px rgba(0,0,0,0.05);
+      --shadow-hover:     0 6px 20px rgba(0,0,0,0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg-body);
+      color: var(--text-main);
+    }
+
+    /* ── TOP AREA ── */
+    .top-area {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: white;
+      padding: 14px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    .back-home-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: #D53F8C;
+      text-decoration: none;
+      margin-bottom: 6px;
+      opacity: 0.85;
+      transition: opacity 0.2s;
+    }
+    .back-home-link:hover {
+      opacity: 1;
+    }
+    .header-title {
+      color: #4A5568;
+      font-size: 1.5rem;
+      margin-bottom: 4px;
+    }
+    .header-instructions {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+    .controls-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* ── BUTTONS BASE ── */
+    button, select {
+      border: none;
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      color: var(--text-main);
+      background: var(--bg-card);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+      font-family: inherit;
+    }
+    button:hover, select:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+    button:active, select:active {
+      transform: translateY(0);
+    }
+    .btn-primary   { background: #B8D7F5; }
+    .btn-secondary { background: #FBD1DC; }
+    .btn-outline   { background: transparent; border: 2px solid #B8D7F5; }
+    .btn-danger    { background: #F56565; color: #FFFFFF; }
+
+    /* ── SELECT ── */
+    select {
+      border: 2px solid #B8D7F5;
+      background: #FFFFFF;
+      appearance: none;
+      padding-right: 30px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath fill='%232D3748' d='M0 0l5 6 5-6z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 10px center;
+    }
+
+    /* ── LAYOUT ── */
+    .main-content {
+      max-width: 1400px;
+      margin: 160px auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    @media (min-width: 992px) {
+      .main-content {
+        grid-template-columns: 1fr 420px;
+      }
+    }
+
+    /* ── DICTATION AREA ── */
+    .dictation-area {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    #dictation-container {
+      display: flex;
+      flex-direction: column;
+    }
+    .dictation-footer {
+      display: flex;
+      gap: 12px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ── SIDEBAR ── */
+    .sidebar-sticky-wrapper {
+      position: sticky;
+      top: 160px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── YOUTUBE IN SIDEBAR ── */
+    .yt-sidebar-container {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-soft);
+      background: #000;
+    }
+    .yt-sidebar-container iframe {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* ── PANELS ── */
+    .panel {
+      background: #FFFFFF;
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: var(--shadow-soft);
+    }
+    .panel-header {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: #4A5568;
+      margin-bottom: 15px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid #E4EFFC;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* ── STAT GRID ── */
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .stat-item {
+      background: #E4EFFC;
+      padding: 12px;
+      border-radius: 8px;
+      text-align: center;
+    }
+    .stat-item.near-miss-bg  { background: #FFFFAF; }
+    .stat-item.missed-bg     { background: #FFF5F5; }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: bold;
+    }
+    .stat-label {
+      font-size: 0.8rem;
+      color: #718096;
+    }
+
+    /* ── TIMER ── */
+    .timer-display {
+      font-family: monospace;
+      font-size: 1.2rem;
+      background: #FCE2E9;
+      padding: 4px 12px;
+      border-radius: 8px;
+      display: inline-block;
+      margin-bottom: 12px;
+    }
+
+    /* ── SEGMENT ── */
+    .segment {
+      padding: 16px;
+      margin-bottom: 12px;
+      border-radius: 16px;
+      font-size: 1.2rem;
+      line-height: 2;
+      transition: all 0.3s ease;
+      border-left: 4px solid transparent;
+      background: var(--bg-body);
+    }
+    .segment.active {
+      background: #FFFFFF;
+      border-left-color: #FBD1DC;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    }
+    .segment.active .word-wrapper {
+      color: #A0AEC0;
+    }
+    .word-wrapper {
+      display: inline;
+      transition: color 0.15s, font-weight 0.15s;
+    }
+    /* Karaoke: từ đã phát qua — tô đen */
+    .word-wrapper.played,
+    .segment.active .word-wrapper.played {
+      color: #111827;
+      font-weight: 600;
+      transition: color 0.1s ease, font-weight 0.1s ease;
+    }
+    /* Karaoke: từ đang được đọc — tô đen đậm nhất */
+    .word-wrapper.current,
+    .segment.active .word-wrapper.current {
+      color: #000000;
+      font-weight: 700;
+    }
+
+    /* ── PER-ROW PLAY BUTTON ── */
+    .seg-play-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      border: none;
+      background: #FBD1DC;
+      color: #D53F8C;
+      font-size: 0.65rem;
+      cursor: pointer;
+      margin-right: 8px;
+      vertical-align: middle;
+      flex-shrink: 0;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 1px 4px rgba(213,63,140,0.15);
+    }
+    .seg-play-btn:hover {
+      background: #F687B3;
+      transform: scale(1.12);
+    }
+
+    /* ── PAUSE HINT TOAST ── */
+    #pause-hint {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2D3748;
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 24px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 999;
+      white-space: nowrap;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    }
+    #pause-hint.visible {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .speaker-part {
+      display: inline-block;
+      font-weight: 700;
+      color: #4A5568;
+      margin-right: 4px;
+    }
+
+    /* ── BLANK INPUT ── */
+    .blank-input {
+      border: none;
+      border-bottom: 2px solid #B8D7F5;
+      background: rgba(255,255,255,0.7);
+      border-radius: 4px 4px 0 0;
+      padding: 0 4px 2px 4px;
+      font-size: 1.1rem;
+      text-align: center;
+      color: #2D3748;
+      font-family: inherit;
+      outline: none;
+      vertical-align: baseline;
+    }
+    .blank-input:focus {
+      background: #FFFFFF;
+      border-bottom-color: #FBD1DC;
+      box-shadow: 0 4px 6px rgba(251,209,220,0.3);
+    }
+    .blank-input.correct {
+      border-bottom-color: #48BB78;
+      color: #48BB78;
+      background: #F0FFF4;
+      pointer-events: none;
+    }
+    .blank-input.near-miss {
+      border-bottom-color: #ED8936;
+      color: #ED8936;
+      background: #FFFAF0;
+    }
+    .blank-input.incorrect {
+      border-bottom-color: #F56565;
+      color: #F56565;
+      background: #FFF5F5;
+      animation: shake 0.4s;
+    }
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%      { transform: translateX(-4px); }
+      75%      { transform: translateX(4px); }
+    }
+
+    /* ── BADGES ── */
+    .correct-word-badge {
+      display: inline-block;
+      background: #F0FFF4;
+      color: #38A169;
+      border: 1px solid #C6F6D5;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 3px;
+    }
+    .near-miss-word-badge {
+      display: inline-block;
+      background: #FFFAF0;
+      color: #DD6B20;
+      border: 1px solid #FEEBC8;
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 3px;
+    }
+    #correct-words-container,
+    #near-miss-words-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    /* ── VOCAB LIST ── */
+    .vocab-list {
+      list-style: none;
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 0;
+    }
+    .vocab-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px;
+      margin-bottom: 6px;
+      background: #E4EFFC;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+    .vocab-item:hover { background: #B8D7F5; }
+    .lookup-btn {
+      background: #FFFFFF;
+      border-radius: 4px;
+      padding: 4px 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      box-shadow: none;
+      color: var(--text-main);
+    }
+    .lookup-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    /* ── DICT PANEL ── */
+    .dict-input-row {
+      display: flex;
+      gap: 8px;
+    }
+    #dict-input {
+      flex: 1;
+      border: 2px solid #B8D7F5;
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      outline: none;
+      color: var(--text-main);
+      background: #FFFFFF;
+    }
+    #dict-input:focus { border-color: #FBD1DC; }
+
+    /* ── MODAL ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(4px);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-content {
+      background: #FFFFFF;
+      padding: 32px;
+      border-radius: 24px;
+      width: 90%;
+      max-width: 500px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      text-align: center;
+      transform: translateY(20px);
+      transition: transform 0.3s;
+    }
+    .modal-overlay.active .modal-content {
+      transform: translateY(0);
+    }
+    .modal-emoji { font-size: 3rem; margin-bottom: 12px; }
+    .modal-title { font-size: 1.4rem; font-weight: bold; color: #4A5568; margin-bottom: 8px; }
+    .modal-time-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+    #modal-timer {
+      font-family: monospace;
+      font-size: 1.2rem;
+      background: #FCE2E9;
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+    .modal-buttons {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* ── SMALL BUTTONS (sidebar) ── */
+    .btn-sm {
+      padding: 4px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #F7FAFC; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb { background: #B8D7F5; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #9bbfe2; }
+  </style>
+</head>
+<body>
+
+  <!-- ══ TOP AREA ══ -->
+  <div class="top-area">
+    <a href="/" class="back-home-link">← Trang chủ</a>
+    <!-- 1. THAY ĐỔI TIÊU ĐỀ TẠI ĐÂY -->
+    <h1 class="header-title">The impact of plastic</h1>
+    <p class="header-instructions">Nghe video và điền từ còn thiếu. Video sẽ tự động dừng nếu bạn chưa điền kịp.</p>
+    <div class="controls-grid">
+      <button class="btn-primary" id="btn-play-pause" onclick="togglePlay()">Phát</button>
+      <button class="btn-secondary" onmousedown="event.preventDefault()" onclick="replaySegment()">Nghe lại (Alt)</button>
+      <button class="btn-outline" onmousedown="event.preventDefault()" onclick="skipSegment()">Bỏ qua (Tab)</button>
+      <button class="btn-secondary" onmousedown="event.preventDefault()" onclick="giveHint()">Gợi ý</button>
+      <select id="speed-selector" onchange="changeSpeed()">
+        <option value="0.5">0.5×</option>
+        <option value="1.0" selected>1.0×</option>
+        <option value="1.05">1.05×</option>
+        <option value="1.1">1.1×</option>
+        <option value="1.15">1.15×</option>
+        <option value="1.2">1.2×</option>
+        <option value="1.25">1.25×</option>
+        <option value="1.3">1.3×</option>
+        <option value="1.35">1.35×</option>
+        <option value="1.4">1.4×</option>
+        <option value="1.45">1.45×</option>
+        <option value="1.5">1.5×</option>
+      </select>
+      <select id="difficulty-selector" onchange="initDictation()">
+        <option value="easy">Độ khó: Dễ</option>
+        <option value="medium" selected>Độ khó: Trung bình</option>
+        <option value="hard">Độ khó: Khó</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- ══ MAIN CONTENT ══ -->
+  <div class="main-content">
+
+    <!-- Toast: pause hint -->
+    <div id="pause-hint">👉 Hãy điền đáp án hoặc ấn <strong>Bỏ qua (Tab)</strong> để nghe tiếp</div>
+
+    <!-- Dictation Area -->
+    <div class="dictation-area">
+      <div id="dictation-container"></div>
+      <div class="dictation-footer">
+        <button class="btn-outline" onclick="restartTest()">Làm lại</button>
+        <button class="btn-primary" onclick="finishTest()">Hoàn thành</button>
+      </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-sticky-wrapper">
+
+        <!-- YouTube Player -->
+        <div class="yt-sidebar-container">
+          <div id="youtube-player"></div>
+        </div>
+
+        <!-- Panel 1: Stats -->
+        <div class="panel">
+          <div class="panel-header">Thống kê kết quả</div>
+          <div id="timer" class="timer-display">00:00</div>
+          <div class="stat-grid">
+            <div class="stat-item">
+              <div class="stat-value" id="stat-accuracy">0%</div>
+              <div class="stat-label">Độ chính xác</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" id="stat-correct">0</div>
+              <div class="stat-label">Đúng</div>
+            </div>
+            <div class="stat-item near-miss-bg">
+              <div class="stat-value" id="stat-near">0</div>
+              <div class="stat-label">Gần đúng</div>
+            </div>
+            <div class="stat-item missed-bg">
+              <div class="stat-value" id="stat-missed">0</div>
+              <div class="stat-label">Bỏ qua/Sai</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel 2: Correct Words -->
+        <div class="panel">
+          <div class="panel-header">Từ đã điền đúng</div>
+          <div id="correct-words-container"></div>
+        </div>
+
+        <!-- Panel 3: Near Miss -->
+        <div class="panel">
+          <div class="panel-header">
+            Từ gần đúng
+            <button class="btn-primary btn-sm" id="copy-near-miss-btn" onclick="copyNearMissWords()">Sao chép</button>
+          </div>
+          <div id="near-miss-words-container"></div>
+        </div>
+
+        <!-- Panel 4: Vocab -->
+        <div class="panel">
+          <div class="panel-header">
+            Từ vựng đáng chú ý
+            <button class="btn-primary btn-sm" id="copy-vocab-btn" onclick="copyVocab()">Sao chép</button>
+          </div>
+          <ul id="vocab-list-ul" class="vocab-list"></ul>
+        </div>
+
+        <!-- Panel 5: Dictionary -->
+        <div class="panel">
+          <div class="panel-header">Tra từ điển nhanh</div>
+          <div class="dict-input-row">
+            <input id="dict-input" type="text" placeholder="Nhập từ cần tra..." onkeydown="if(event.key==='Enter') lookupManualWord()">
+            <button class="btn-primary" onclick="lookupManualWord()">Tra từ</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ MODAL ══ -->
+  <div class="modal-overlay" id="stats-modal">
+    <div class="modal-content">
+      <div class="modal-emoji">🎉</div>
+      <div class="modal-title">Bài làm đã hoàn thành!</div>
+      <div class="modal-time-row">
+        Thời gian: <span id="modal-timer">00:00</span>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-item">
+          <div class="stat-value" id="modal-stat-accuracy">0%</div>
+          <div class="stat-label">Độ chính xác</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" id="modal-stat-correct">0</div>
+          <div class="stat-label">Đúng</div>
+        </div>
+        <div class="stat-item near-miss-bg">
+          <div class="stat-value" id="modal-stat-near">0</div>
+          <div class="stat-label">Gần đúng</div>
+        </div>
+        <div class="stat-item missed-bg">
+          <div class="stat-value" id="modal-stat-missed">0</div>
+          <div class="stat-label">Bỏ qua/Sai</div>
+        </div>
+      </div>
+      <div class="modal-buttons">
+        <button class="btn-outline" onclick="closeModalAndRestart()">Làm lại</button>
+        <button class="btn-primary" onclick="closeModal()">Xem đáp án</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ══════════════════════════════════════════════════════════════
+    // 2. ĐIỀN ID VIDEO YOUTUBE VÀO ĐÂY
+    // Ví dụ: https://www.youtube.com/watch?v=9wzUbac9Ho4 -> ID là '9wzUbac9Ho4'
+    // ══════════════════════════════════════════════════════════════
+    const YOUTUBE_VIDEO_ID = 'j-KArxYo3DQ';
+
+    // ══════════════════════════════════════════════════════════════
+    // 3. THAY ĐỔI DỮ LIỆU TRANSCRIPT TẠI ĐÂY
+    // ══════════════════════════════════════════════════════════════
+    const transcriptData = [
+      { "id": 1, "start": 1.4, "end": 4.4, "text": "ALICE: Hello and welcome to 6 Minute English. I'm Alice." },
+      { "id": 2, "start": 4.4, "end": 5.7, "text": "NEIL: And I'm Neil. Hello." },
+      { "id": 3, "start": 5.7, "end": 7.6, "text": "ALICE: Hello, Neil. Have you been shopping?" },
+      { "id": 4, "start": 7.6, "end": 10.5, "text": "NEIL: Yes, I went a bit mad with my credit card actually." },
+      { "id": 5, "start": 10.5, "end": 15.8, "text": "ALICE: Gosh, I can see that! But look at all those plastic bags. Why don't you use your own bags?" },
+      { "id": 6, "start": 15.8, "end": 21.6, "text": "NEIL: You know what, I'm going to. Because they're now charging 5p per bag!" },
+      { "id": 7, "start": 21.6, "end": 27.8, "text": "ALICE: Don't you follow the news, Neil? It's a recent government initiative, which means a new plan for dealing with something." },
+      { "id": 8, "start": 27.8, "end": 32.3, "text": "ALICE: In this case, to cut the number of thin plastic bags being given away in shops." },
+      { "id": 9, "start": 32.3, "end": 36.0, "text": "ALICE: And the environmental impact of plastic is the subject of today's show." },
+      { "id": 10, "start": 36.0, "end": 39.0, "text": "NEIL: Is England the first country to charge for these bags, Alice?" },
+      { "id": 11, "start": 39.1, "end": 42.9, "text": "ALICE: No, other countries in the UK started charging a few years ago." },
+      { "id": 12, "start": 42.9, "end": 49.7, "text": "ALICE: And countries around the world including Bangladesh, South Africa, China and Italy have actually banned them altogether." },
+      { "id": 13, "start": 49.7, "end": 54.9, "text": "NEIL: Interesting. But I don't throw my bags away, Alice. I put them under the kitchen sink." },
+      { "id": 14, "start": 54.9, "end": 62.1, "text": "ALICE: Are you a hoarder, Neil? That means someone who collects large amounts of stuff and can't throw things away." },
+      { "id": 15, "start": 62.1, "end": 68.6, "text": "NEIL: Maybe I am. But seriously, with the 5p charge I'm definitely going to recycle my plastic bags." },
+      { "id": 16, "start": 68.6, "end": 78.6, "text": "ALICE: Good. Now let me ask you today's quiz question, Neil: How many tonnes of plastic rubbish from the UK is being sent to China each year for recycling?" },
+      { "id": 17, "start": 78.6, "end": 89.4, "text": "ALICE: Is it: a) 20,000? b) 200,000? or c) 2,000,000?" },
+      { "id": 18, "start": 89.4, "end": 93.9, "text": "NEIL: Well I think it's a) 20,000." },
+      { "id": 19, "start": 93.9, "end": 97.4, "text": "ALICE: We'll find out if you're right or wrong later on." },
+      { "id": 20, "start": 97.4, "end": 100.7, "text": "ALICE: But first, why are plastic bags bad for the environment?" },
+      { "id": 21, "start": 100.7, "end": 106.4, "text": "NEIL: Because they're too thin? And when they break all your shopping falls out? That must be it." },
+      { "id": 22, "start": 106.4, "end": 113.0, "text": "ALICE: No. They take hundreds of years to decompose or break down by natural chemical processes." },
+      { "id": 23, "start": 113.0, "end": 115.5, "text": "ALICE: And also people don't dispose of them properly." },
+      { "id": 24, "start": 115.5, "end": 119.9, "text": "ALICE: They litter our streets. They clog — or block — drains and sewers." },
+      { "id": 25, "start": 119.9, "end": 122.4, "text": "ALICE: They spoil the countryside and damage wildlife." },
+      { "id": 26, "start": 122.4, "end": 126.5, "text": "NEIL: Well that's quite a list. So what's the solution then, Alice?" },
+      { "id": 27, "start": 126.5, "end": 130.7, "text": "ALICE: Well to either recycle or stop using plastic bags." },
+      { "id": 28, "start": 130.7, "end": 139.5, "text": "ALICE: But let's hear about the pharmaceutical company with another idea. This is BBC reporter John Maguire." },
+      { "id": 29, "start": 139.5, "end": 150.3, "text": "REPORTER: At this company laboratory in North London they're testing how bags made with a special additive break down when exposed to sunlight, oxygen and heat." },
+      { "id": 30, "start": 150.3, "end": 158.1, "text": "REPORTER: The technology was discovered by a British scientist in the 1970s and is now sold to around half the world's countries." },
+      { "id": 31, "start": 158.1, "end": 163.2, "text": "REPORTER: In some, biodegradable bags are backed by law." },
+      { "id": 32, "start": 163.2, "end": 169.6, "text": "NEIL: And biodegradable means able to break down naturally in a way that isn't harmful to the environment." },
+      { "id": 33, "start": 169.6, "end": 177.6, "text": "ALICE: So adding small amounts of a chemical to the plastic — a special additive — allows the plastic to break down in the open air." },
+      { "id": 34, "start": 177.6, "end": 185.0, "text": "ALICE: But if the technology was discovered back in the 1970s, why aren't these biodegradable bags being used in every country by now?" },
+      { "id": 35, "start": 185.0, "end": 192.5, "text": "NEIL: I have no idea, Alice. Maybe they aren't as strong as non-biodegradable bags. I like a good strong bag, myself, you see." },
+      { "id": 36, "start": 192.5, "end": 197.8, "text": "ALICE: Alright. Well, just go and buy yourself some canvas bags, Neil! In fact, I'll get you some for your birthday." },
+      { "id": 37, "start": 197.8, "end": 201.2, "text": "NEIL: Thank you. ALICE: You're very welcome. Now, moving on." },
+      { "id": 38, "start": 201.2, "end": 210.1, "text": "ALICE: Out of around 300 million tons of plastic produced every year, some goes in landfill — a place where our rubbish is buried under the earth." },
+      { "id": 39, "start": 210.1, "end": 213.5, "text": "ALICE: But about 10% of plastic ends up in the sea." },
+      { "id": 40, "start": 213.5, "end": 219.9, "text": "ALICE: Let's listen to Biologist Dr Pennie Lindeque from Plymouth Marine Laboratory talking about this." },
+      { "id": 41, "start": 219.9, "end": 228.7, "text": "BIOLOGIST: We're already finding that there's a lot of microplastics in the sea and that some of these microplastics are actually being ingested by the zooplankton that live there." },
+      { "id": 42, "start": 228.7, "end": 240.8, "text": "BIOLOGIST: We're also concerned this could end up being passed up through the food chain to food which is destined for human consumption so it could end up on your or my plate." },
+      { "id": 43, "start": 240.8, "end": 243.1, "text": "NEIL: What are microplastics, Alice?" },
+      { "id": 44, "start": 243.1, "end": 247.4, "text": "ALICE: They're small plastic fragments less than 5mm in size." },
+      { "id": 45, "start": 247.4, "end": 252.2, "text": "ALICE: You find them in cosmetic products such as facial scrubs, shower gel, and toothpaste." },
+      { "id": 46, "start": 252.2, "end": 255.3, "text": "NEIL: And I'm guessing that ingested means 'eaten'?" },
+      { "id": 47, "start": 255.3, "end": 262.7, "text": "ALICE: Yes, the zooplankton — tiny little animals in the sea — mistake the microplastics for food and eat them." },
+      { "id": 48, "start": 262.7, "end": 269.7, "text": "ALICE: And because the zooplankton and humans are in the same food chain — they're at the bottom and we're at the top, but we're still connected —" },
+      { "id": 49, "start": 269.7, "end": 273.7, "text": "ALICE: we may end up eating them and the microplastics inside them!" },
+      { "id": 50, "start": 273.7, "end": 276.2, "text": "NEIL: That doesn't sound very tasty!" },
+      { "id": 51, "start": 276.2, "end": 284.1, "text": "NEIL: Now a food chain, by the way, refers to a series of living things where each creature feeds on the one below it in the chain." },
+      { "id": 52, "start": 284.1, "end": 293.9, "text": "ALICE: Indeed. OK. Remember my question from earlier? I asked: How many tonnes of plastic rubbish from the UK is being sent to China each year for recycling?" },
+      { "id": 53, "start": 295.3, "end": 302.9, "text": "ALICE: Is it: a) 20,000? b) 200,000? or c) 2,000,000?" },
+      { "id": 54, "start": 302.9, "end": 305.0, "text": "NEIL: And I said a) 20,000." },
+      { "id": 55, "start": 305.0, "end": 311.2, "text": "ALICE: Yes, but you're wrong, I'm afraid. The answer is b) 200,000 tonnes." },
+      { "id": 56, "start": 311.2, "end": 315.3, "text": "ALICE: And that statistic comes from the University of Cambridge in the UK." },
+      { "id": 57, "start": 315.3, "end": 319.2, "text": "NEIL: That's a load of rubbish! Get it — load of rubbish? ALICE: Very good." },
+      { "id": 58, "start": 319.2, "end": 323.6, "text": "NEIL: Can we hear today's words again please? ALICE: We certainly can. Here they are:" },
+      { "id": 59, "start": 323.6, "end": 336.8, "text": "ALICE: initiative, hoarder, decompose, clog, biodegradable," },
+      { "id": 60, "start": 336.8, "end": 350.4, "text": "ALICE: additive, landfill, microplastics, ingested, zooplankton, food chain." },
+      { "id": 61, "start": 350.4, "end": 353.6, "text": "NEIL: Well, that brings us to the end of this 6 Minute English." },
+      { "id": 62, "start": 353.6, "end": 356.7, "text": "NEIL: We hope you enjoyed today's environmentally-friendly programme." },
+      { "id": 63, "start": 356.7, "end": 359.4, "text": "NEIL: Please do join us again soon. BOTH: Bye." }
+    ];
+
+    // ══ STATE VARIABLES ══
+    let player;
+    let isPlayerReady = false;
+    let timeUpdateInterval = null;
+
+    // Load the IFrame Player API code asynchronously.
+    const tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    const firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player('youtube-player', {
+        height: '100%',
+        width: '100%',
+        videoId: YOUTUBE_VIDEO_ID,
+        playerVars: {
+          'playsinline': 1,
+          'controls': 1
+        },
+        events: {
+          'onReady': onPlayerReady,
+          'onStateChange': onPlayerStateChange
+        }
+      });
+    }
+
+    function onPlayerReady(event) {
+      isPlayerReady = true;
+      initDictation();
+    }
+
+    function onPlayerStateChange(event) {
+      if (event.data === YT.PlayerState.PLAYING) {
+        if (hasAutoPaused && currentSegmentIndex >= 0 && !isSegmentFullyFilled(segments[currentSegmentIndex])) {
+          markSegmentSkipped(currentSegmentIndex);
+          focusNextAvailableInput(currentSegmentIndex + 1);
+          hasAutoPaused = false;
+        }
+        updatePlayPauseBtn(true);
+        startTimer();
+        hidePauseHint();
+        if (!timeUpdateInterval) {
+          timeUpdateInterval = setInterval(handleTimeUpdate, 100);
+        }
+      } else {
+        updatePlayPauseBtn(false);
+        if (timeUpdateInterval) {
+          clearInterval(timeUpdateInterval);
+          timeUpdateInterval = null;
+        }
+      }
+    }
+
+    function handleTimeUpdate() {
+      if (!isPlayerReady || !player || typeof player.getCurrentTime !== 'function') return;
+      const curTime = player.getCurrentTime();
+
+      // 1. Kiểm tra TỰ ĐỘNG DỪNG câu hiện tại trước nếu câu đó có ô trống chưa điền
+      if (currentSegmentIndex >= 0 && currentSegmentIndex < segments.length) {
+        const seg = segments[currentSegmentIndex];
+        if (!isSegmentFullyFilled(seg)) {
+          const pauseAt = seg.speechEnd ? (seg.speechEnd + 0.05) : Math.max(seg.start, seg.end - 0.2);
+          if (curTime >= pauseAt && !hasAutoPaused && lastPausedKey !== currentSegmentIndex) {
+            player.pauseVideo();
+            hasAutoPaused = true;
+            lastPausedKey = currentSegmentIndex;
+            const playBtn = document.getElementById('btn-play-pause');
+            if (playBtn) playBtn.textContent = 'Phát';
+            showPauseHint();
+            const firstBlank = document.querySelector(`.blank-input[data-seg-idx="${currentSegmentIndex}"]:not(:disabled)`);
+            if (firstBlank) firstBlank.focus();
+            return;
+          }
+          if (curTime > seg.end && !hasAutoPaused && lastPausedKey !== currentSegmentIndex) {
+            player.pauseVideo();
+            player.seekTo(seg.speechEnd || seg.end, true);
+            hasAutoPaused = true;
+            lastPausedKey = currentSegmentIndex;
+            const playBtn = document.getElementById('btn-play-pause');
+            if (playBtn) playBtn.textContent = 'Phát';
+            showPauseHint();
+            const firstBlank = document.querySelector(`.blank-input[data-seg-idx="${currentSegmentIndex}"]:not(:disabled)`);
+            if (firstBlank) firstBlank.focus();
+            return;
+          }
+        }
+      }
+
+      // 2. Xác định phân đoạn (segment) đang phát
+      let activeIndex = -1;
+      for (let i = 0; i < segments.length; i++) {
+        if (curTime >= segments[i].start && curTime <= segments[i].end) {
+          activeIndex = i;
+          break;
+        }
+      }
+
+      if (activeIndex !== -1 && activeIndex !== currentSegmentIndex) {
+        if (currentSegmentIndex !== -1) {
+          document.getElementById(`seg-${currentSegmentIndex}`).classList.remove('active');
+        }
+        currentSegmentIndex = activeIndex;
+        hasAutoPaused = false;
+        if (lastPausedKey !== currentSegmentIndex) {
+          lastPausedKey = null;
+        }
+        const currentSegEl = document.getElementById(`seg-${currentSegmentIndex}`);
+        currentSegEl.classList.add('active');
+        currentSegEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+        const ae = document.activeElement;
+        if (!ae || !ae.classList.contains('blank-input') || parseInt(ae.dataset.segIdx) < activeIndex) {
+          focusNextAvailableInput(activeIndex);
+        }
+      }
+
+      // 3. Tô màu Karaoke cho các từ đã phát qua
+      if (currentSegmentIndex !== -1) {
+        const wordSpans = document.querySelectorAll(`.word-wrapper[data-seg-idx="${currentSegmentIndex}"]`);
+        let lastPlayed = null;
+        wordSpans.forEach(span => {
+          const wordTime = parseFloat(span.dataset.wordTime);
+          span.classList.remove('played', 'current');
+          if (curTime >= wordTime) {
+            span.classList.add('played');
+            lastPlayed = span;
+          }
+        });
+        if (lastPlayed) {
+          lastPlayed.classList.remove('played');
+          lastPlayed.classList.add('current');
+        }
+      }
+    }
+
+    let segments = [];
+    let currentSegmentIndex = -1;
+    let hasAutoPaused = false;
+    let lastPausedKey = null;
+    let timerInterval = null;
+    let timeSeconds = 0;
+    let stats = { totalBlanks: 0, correct: 0, nearMiss: 0, missedOrSkipped: 0 };
+    let vocabList = new Set();
+    let correctWordsList = new Set();
+    let nearMissWordsList = new Set();
+    let autoPauseTimer = null;
+
+    const simpleWords = new Set([
+      'a','an','the','is','am','are','was','were','be','been',
+      'to','in','on','at','by','for','with','about','of','from',
+      'i','you','he','she','it','we','they','me','him','her','us','them',
+      'my','your','his','its','our','their','this','that','these','those',
+      'and','but','or','so','if','because','yes','no','not','as',
+      'do','does','did','have','has','had','can','could','will','would',
+      'what','who','where','when','why','how','which',
+      'very','too','well','like','just','now','then','there','here',
+      'some','any','many','much','all','out','up','down','get','got','go',
+      "it's","that's","i'm","i've","i'd","you're","what's","don't","didn't",
+      "let's","doesn't","isn't","aren't","i'll","you'll","we'll","they'll",
+      "it\u2019s","that\u2019s","i\u2019m","i\u2019ve","i\u2019d","you\u2019re",
+      "what\u2019s","don\u2019t","didn\u2019t","let\u2019s","doesn\u2019t",
+      "isn\u2019t","aren\u2019t","i\u2019ll","you\u2019ll","we\u2019ll","they\u2019ll"
+    ]);
+
+    // ══ LEVENSHTEIN ══
+    function getLevenshteinDistance(a, b) {
+      const m = a.length, n = b.length;
+      const dp = Array.from({length: m+1}, (_, i) => Array.from({length: n+1}, (_, j) => i===0?j:j===0?i:0));
+      for (let i = 1; i <= m; i++)
+        for (let j = 1; j <= n; j++)
+          dp[i][j] = a[i-1]===b[j-1] ? dp[i-1][j-1] : 1 + Math.min(dp[i-1][j], dp[i][j-1], dp[i-1][j-1]);
+      return dp[m][n];
+    }
+
+    // ══ BLANK SELECTION LOGIC ══
+    function buildSegments() {
+      const difficulty = document.getElementById('difficulty-selector').value;
+      const ratioMap = { easy: 0.2, medium: 0.4, hard: 0.7 };
+      const ratio = ratioMap[difficulty];
+
+      segments = transcriptData.map((segData, i) => {
+        const rawTokens = segData.text.split(/([a-zA-Z0-9\u2018\u2019'']+)/g).filter(t => t.length > 0);
+
+        const isSpeakerAt = new Set();
+        for (let k = 0; k < rawTokens.length; k++) {
+          if (rawTokens[k+1] && rawTokens[k+1].startsWith(':')) {
+            isSpeakerAt.add(k);
+          }
+        }
+
+        const processedWords = rawTokens.map((token, idx) => {
+          const isWord = /[a-zA-Z0-9]/.test(token);
+          const isSpeakerLabel = isSpeakerAt.has(idx);
+          return { text: token, isWord, isBlank: false, isFilled: false, isSpeakerLabel };
+        });
+
+        const eligibleIndices = processedWords.reduce((acc, w, idx) => {
+          if (w.isWord && !w.isSpeakerLabel && !simpleWords.has(w.text.toLowerCase()) && !/^[A-Z0-9]/.test(w.text))
+            acc.push(idx);
+          return acc;
+        }, []);
+
+        const eligibleCount = eligibleIndices.length;
+        const numToHide = eligibleCount > 0 ? Math.max(1, Math.floor(eligibleCount * ratio)) : 0;
+
+        const blankIndices = new Set(
+          [...eligibleIndices].sort(() => 0.5 - Math.random()).slice(0, numToHide)
+        );
+        blankIndices.forEach(idx => { processedWords[idx].isBlank = true; });
+
+        const segDur = segData.end - segData.start;
+        const totalNonSpeakerWords = processedWords.filter(w => w.isWord && !w.isSpeakerLabel).length;
+        let wordCounter = 0;
+        let lastWordTime = segData.start;
+        processedWords.forEach(word => {
+          if (word.isSpeakerLabel) {
+            word.wordTime = segData.start;
+          } else if (word.isWord) {
+            word.wordTime = segData.start + (wordCounter / Math.max(totalNonSpeakerWords, 1)) * segDur;
+            lastWordTime = word.wordTime;
+            wordCounter++;
+          } else {
+            word.wordTime = lastWordTime;
+          }
+        });
+
+        return {
+          ...segData,
+          index: i,
+          words: processedWords,
+          isCompleted: numToHide === 0
+        };
+      });
+    }
+
+    // ══ RENDER SEGMENTS ══
+    function renderSegments() {
+      const container = document.getElementById('dictation-container');
+      container.innerHTML = '';
+      stats = { totalBlanks: 0, correct: 0, nearMiss: 0, missedOrSkipped: 0 };
+
+      segments.forEach((seg, segIdx) => {
+        const div = document.createElement('div');
+        div.className = 'segment';
+        div.id = `seg-${segIdx}`;
+
+        seg.words.forEach((word, wIdx) => {
+          if (word.isBlank) {
+            stats.totalBlanks++;
+            const input = document.createElement('input');
+            input.type = 'text';
+            input.className = 'blank-input';
+            input.style.width = Math.max(40, word.text.length * 12 + 20) + 'px';
+            input.dataset.segIdx = segIdx;
+            input.dataset.wordIdx = wIdx;
+            input.dataset.target = word.text;
+            input.dataset.wordTime = word.wordTime || seg.start;
+            input.autocomplete = 'off';
+            input.autocorrect = 'off';
+            input.autocapitalize = 'off';
+            input.spellcheck = false;
+            input.oninput = () => handleInput(input, segIdx, wIdx);
+            input.onkeydown = (e) => handleKeyDown(e, input, segIdx, wIdx);
+            div.appendChild(input);
+          } else if (word.isSpeakerLabel) {
+            const span = document.createElement('span');
+            span.className = 'speaker-part';
+            span.textContent = word.text;
+            div.appendChild(span);
+          } else {
+            const span = document.createElement('span');
+            span.className = 'word-wrapper';
+            span.dataset.segIdx = segIdx;
+            span.dataset.wIdx = wIdx;
+            span.dataset.wordTime = word.wordTime || seg.start;
+            span.textContent = word.text;
+            div.appendChild(span);
+          }
+        });
+
+        // Nút ▶ cạnh từng dòng — phát từ đầu câu đó
+        const segPlayBtn = document.createElement('button');
+        segPlayBtn.className = 'seg-play-btn';
+        segPlayBtn.innerHTML = '&#9654;';
+        segPlayBtn.title = 'Phát từ câu này';
+        segPlayBtn.onclick = () => {
+          hasAutoPaused = false;
+          lastPausedKey = null;
+          hidePauseHint();
+          if (isPlayerReady && player) {
+            player.seekTo(seg.start, true);
+            player.playVideo();
+          }
+        };
+        div.insertBefore(segPlayBtn, div.firstChild);
+
+        container.appendChild(div);
+      });
+
+      updateStatsUI();
+    }
+
+    // ══ INIT ══
+    function initDictation() {
+      if (isPlayerReady && player) player.pauseVideo();
+      hasAutoPaused = false;
+      lastPausedKey = null;
+      currentSegmentIndex = -1;
+      if (autoPauseTimer) { clearTimeout(autoPauseTimer); autoPauseTimer = null; }
+      vocabList = new Set();
+      correctWordsList = new Set();
+      nearMissWordsList = new Set();
+      stopTimer();
+      timeSeconds = 0;
+      document.getElementById('timer').textContent = '00:00';
+      document.getElementById('modal-timer').textContent = '00:00';
+      document.getElementById('correct-words-container').innerHTML = '';
+      document.getElementById('near-miss-words-container').innerHTML = '';
+      document.getElementById('vocab-list-ul').innerHTML = '';
+
+      buildSegments();
+      renderSegments();
+      updatePlayPauseBtn(false);
+
+      const firstBlank = document.querySelector('.blank-input:not(:disabled)');
+      if (firstBlank) firstBlank.focus();
+    }
+
+    // ══ GRADING ══
+    function handleInput(input, segIdx, wIdx) {
+      const target = input.dataset.target;
+      const userVal = input.value.trim().toLowerCase();
+      if (userVal === target.toLowerCase()) {
+        markCorrect(input, segIdx, wIdx, true, null);
+      }
+    }
+
+    function handleKeyDown(e, input, segIdx, wIdx) {
+      if (e.key !== 'Enter') return;
+      if (input.disabled) return;
+      e.preventDefault();
+
+      const target = input.dataset.target;
+      const userWord = input.value.trim().toLowerCase();
+      const targetLower = target.toLowerCase();
+
+      if (userWord === targetLower) {
+        markCorrect(input, segIdx, wIdx, true, null);
+        return;
+      }
+
+      const threshold = target.length > 5 ? 2 : 1;
+      if (getLevenshteinDistance(userWord, targetLower) <= threshold && userWord.length > 0) {
+        markCorrect(input, segIdx, wIdx, false, userWord);
+        return;
+      }
+
+      // Sai
+      input.classList.remove('incorrect');
+      void input.offsetWidth;
+      input.classList.add('incorrect');
+      input.disabled = true;
+      stats.missedOrSkipped++;
+      addToVocab(target);
+      updateStatsUI();
+      resumePlayback(wIdx, segIdx);
+    }
+
+    function markCorrect(input, segIdx, wIdx, isExact, userWord) {
+      const target = input.dataset.target;
+      segments[segIdx].words[wIdx].isFilled = true;
+
+      if (isExact) {
+        input.classList.add('correct');
+        stats.correct++;
+        correctWordsList.add(target.toLowerCase());
+        renderCorrectWords();
+      } else {
+        input.classList.add('near-miss');
+        stats.nearMiss++;
+        const key = `${userWord}-${target.toLowerCase()}`;
+        nearMissWordsList.add(key);
+        addToVocab(target);
+        renderNearMissWords();
+      }
+
+      input.disabled = true;
+      updateStatsUI();
+
+      const allFilled = segments[segIdx].words.filter(w => w.isBlank).every(w => w.isFilled);
+      if (allFilled) segments[segIdx].isCompleted = true;
+
+      resumePlayback(wIdx, segIdx);
+    }
+
+    // ══ FOCUS ══
+    function focusNextAvailableInput(currentSegIdx) {
+      const sameSegInputs = document.querySelectorAll(`input[data-seg-idx="${currentSegIdx}"]`);
+      for (const inp of sameSegInputs) {
+        if (!inp.disabled) { inp.focus(); return; }
+      }
+      for (let s = currentSegIdx + 1; s < segments.length; s++) {
+        const inputs = document.querySelectorAll(`input[data-seg-idx="${s}"]`);
+        for (const inp of inputs) {
+          if (!inp.disabled) { inp.focus(); return; }
+        }
+      }
+    }
+
+    // ══ PAUSE & RESUME HELPERS ══
+    function isSegmentFullyFilled(seg) {
+      return seg.words.filter(w => w.isBlank).every(w => w.isFilled);
+    }
+
+    function markSegmentSkipped(segIdx) {
+      if (segIdx < 0 || segIdx >= segments.length) return;
+      const inputs = document.querySelectorAll(`input[data-seg-idx="${segIdx}"]`);
+      let changed = false;
+      inputs.forEach(inp => {
+        if (!inp.disabled) {
+          const wIdx = parseInt(inp.dataset.wordIdx);
+          const target = inp.dataset.target;
+          inp.value = target;
+          inp.style.borderColor = '#F687B3';
+          inp.style.background = '#FFF0F5';
+          inp.style.color = '#D53F8C';
+          inp.disabled = true;
+          if (!segments[segIdx].words[wIdx].isFilled) {
+            segments[segIdx].words[wIdx].isFilled = true;
+            stats.missedOrSkipped++;
+            addToVocab(target);
+            changed = true;
+          }
+        }
+      });
+      if (changed) {
+        segments[segIdx].isCompleted = true;
+        updateStatsUI();
+      }
+    }
+
+    function resumePlayback(wIdx, segIdx) {
+      if (autoPauseTimer) { clearTimeout(autoPauseTimer); autoPauseTimer = null; }
+      const seg = segments[segIdx];
+      if (isSegmentFullyFilled(seg)) {
+        hasAutoPaused = false;
+        hidePauseHint();
+        focusNextAvailableInput(segIdx);
+        if (isPlayerReady && player) {
+          player.playVideo();
+        }
+      } else {
+        focusNextAvailableInput(segIdx);
+      }
+    }
+
+    // ══ CONTROLS ══
+    function showPauseHint() {
+      const el = document.getElementById('pause-hint');
+      if (el) el.classList.add('visible');
+    }
+    function hidePauseHint() {
+      const el = document.getElementById('pause-hint');
+      if (el) el.classList.remove('visible');
+    }
+
+    function togglePlay() {
+      if (!isPlayerReady || !player) return;
+      const state = player.getPlayerState();
+      if (state === YT.PlayerState.PLAYING) {
+        player.pauseVideo();
+      } else {
+        if (hasAutoPaused && currentSegmentIndex >= 0 && !isSegmentFullyFilled(segments[currentSegmentIndex])) {
+          markSegmentSkipped(currentSegmentIndex);
+          focusNextAvailableInput(currentSegmentIndex + 1);
+        }
+        hasAutoPaused = false;
+        player.playVideo();
+      }
+    }
+
+    function updatePlayPauseBtn(isPlaying) {
+      const btn = document.getElementById('btn-play-pause');
+      if (btn) btn.innerText = isPlaying ? 'Tạm dừng' : 'Phát';
+    }
+
+    function replaySegment() {
+      if (!isPlayerReady || !player) return;
+      hasAutoPaused = false;
+      lastPausedKey = null;
+      player.seekTo(Math.max(0, player.getCurrentTime() - 7), true);
+      player.playVideo();
+    }
+
+    function skipSegment() {
+      let targetInput = null;
+      const ae = document.activeElement;
+
+      if (ae && ae.classList.contains('blank-input') && !ae.disabled) {
+        targetInput = ae;
+      } else {
+        const segIdx = currentSegmentIndex >= 0 ? currentSegmentIndex : 0;
+        const inputs = document.querySelectorAll(`input[data-seg-idx="${segIdx}"]`);
+        for (const inp of inputs) {
+          if (!inp.disabled) { targetInput = inp; break; }
+        }
+        if (!targetInput) {
+          const allInputs = document.querySelectorAll('.blank-input:not(:disabled)');
+          if (allInputs.length > 0) targetInput = allInputs[0];
+        }
+      }
+
+      if (!targetInput) return;
+
+      const segIdx = parseInt(targetInput.dataset.segIdx);
+      const wIdx = parseInt(targetInput.dataset.wordIdx);
+      const target = targetInput.dataset.target;
+
+      targetInput.value = target;
+      targetInput.style.borderColor = '#F687B3';
+      targetInput.style.background = '#FFF0F5';
+      targetInput.style.color = '#D53F8C';
+      targetInput.disabled = true;
+      segments[segIdx].words[wIdx].isFilled = true;
+      stats.missedOrSkipped++;
+      addToVocab(target);
+      updateStatsUI();
+      resumePlayback(wIdx, segIdx);
+    }
+
+    function giveHint() {
+      let targetInput = null;
+      const ae = document.activeElement;
+
+      if (ae && ae.classList.contains('blank-input') && !ae.disabled) {
+        targetInput = ae;
+      } else {
+        const segIdx = currentSegmentIndex >= 0 ? currentSegmentIndex : 0;
+        const inputs = document.querySelectorAll(`input[data-seg-idx="${segIdx}"]`);
+        for (const inp of inputs) {
+          if (!inp.disabled) { targetInput = inp; break; }
+        }
+        if (!targetInput) {
+          const allInputs = document.querySelectorAll('.blank-input:not(:disabled)');
+          if (allInputs.length > 0) targetInput = allInputs[0];
+        }
+      }
+
+      if (!targetInput) return;
+      const target = targetInput.dataset.target;
+      if (!target) return;
+      const firstChar = target[0].toLowerCase();
+      const curVal = targetInput.value;
+      if (curVal.length === 0 || curVal[0].toLowerCase() !== firstChar) {
+        targetInput.value = firstChar;
+        targetInput.setSelectionRange(1, 1);
+        targetInput.focus();
+      }
+    }
+
+    function changeSpeed() {
+      if (!isPlayerReady || !player) return;
+      player.setPlaybackRate(parseFloat(document.getElementById('speed-selector').value));
+    }
+
+    function restartTest() {
+      if (isPlayerReady && player) player.pauseVideo();
+      if (autoPauseTimer) { clearTimeout(autoPauseTimer); autoPauseTimer = null; }
+      hasAutoPaused = false;
+      currentSegmentIndex = -1;
+      const modal = document.getElementById('stats-modal');
+      modal.classList.remove('active');
+      initDictation();
+      changeSpeed();
+      updatePlayPauseBtn(false);
+      window.scrollTo(0, 0);
+    }
+
+    function finishTest() {
+      stopTimer();
+      if (isPlayerReady && player) player.pauseVideo();
+
+      const modal = document.getElementById('stats-modal');
+
+      const allInputs = document.querySelectorAll('.blank-input');
+      allInputs.forEach(input => {
+        if (!input.disabled) {
+          const segIdx = parseInt(input.dataset.segIdx);
+          const wIdx = parseInt(input.dataset.wordIdx);
+          const target = input.dataset.target;
+          input.value = target;
+          input.style.borderColor = '#F687B3';
+          input.style.background = '#FFF0F5';
+          input.style.color = '#D53F8C';
+          input.disabled = true;
+          if (!segments[segIdx].words[wIdx].isFilled) {
+            stats.missedOrSkipped++;
+            addToVocab(target);
+          }
+        }
+      });
+
+      segments.forEach(seg => { seg.isCompleted = true; });
+      updateStatsUI(true);
+      modal.classList.add('active');
+    }
+
+    function updateStatsUI(fromFinish = false) {
+      const { totalBlanks, correct, nearMiss, missedOrSkipped } = stats;
+      const accuracy = totalBlanks > 0 ? Math.round(correct / totalBlanks * 100) : 0;
+      const timeStr = formatTime(timeSeconds);
+
+      document.getElementById('stat-accuracy').textContent = accuracy + '%';
+      document.getElementById('stat-correct').textContent = correct;
+      document.getElementById('stat-near').textContent = nearMiss;
+      document.getElementById('stat-missed').textContent = missedOrSkipped;
+
+      document.getElementById('modal-stat-accuracy').textContent = accuracy + '%';
+      document.getElementById('modal-stat-correct').textContent = correct;
+      document.getElementById('modal-stat-near').textContent = nearMiss;
+      document.getElementById('modal-stat-missed').textContent = missedOrSkipped;
+      document.getElementById('modal-timer').textContent = timeStr;
+
+      if (!fromFinish && totalBlanks > 0 && correct + nearMiss + missedOrSkipped >= totalBlanks) {
+        const modal = document.getElementById('stats-modal');
+        if (!modal.classList.contains('active')) {
+          setTimeout(finishTest, 600);
+        }
+      }
+    }
+
+    function addToVocab(word) {
+      const lower = word.toLowerCase();
+      if (!vocabList.has(lower)) {
+        vocabList.add(lower);
+        renderVocab(lower);
+      }
+    }
+
+    function renderVocab(word) {
+      const ul = document.getElementById('vocab-list-ul');
+      const li = document.createElement('li');
+      li.className = 'vocab-item';
+      li.innerHTML = `<span>${word}</span><button class="lookup-btn btn-primary" onclick="openDictionary('${word}')">Tra từ</button>`;
+      ul.appendChild(li);
+    }
+
+    function renderCorrectWords() {
+      const container = document.getElementById('correct-words-container');
+      container.innerHTML = '';
+      correctWordsList.forEach(w => {
+        const span = document.createElement('span');
+        span.className = 'correct-word-badge';
+        span.textContent = w;
+        container.appendChild(span);
+      });
+    }
+
+    function renderNearMissWords() {
+      const container = document.getElementById('near-miss-words-container');
+      container.innerHTML = '';
+      nearMissWordsList.forEach(key => {
+        const parts = key.split('-');
+        const wrong = parts[0];
+        const right = parts.slice(1).join('-');
+        const span = document.createElement('span');
+        span.className = 'near-miss-word-badge';
+        span.innerHTML = `<del style="opacity:0.6">${wrong}</del> → ${right}`;
+        container.appendChild(span);
+      });
+    }
+
+    function copyVocab() {
+      const btn = document.getElementById('copy-vocab-btn');
+      if (vocabList.size === 0) {
+        btn.innerText = 'Trống!';
+        setTimeout(() => { btn.innerText = 'Sao chép'; }, 2000);
+        return;
+      }
+      const text = [...vocabList].join('\n');
+      copyText(text);
+      btn.innerText = 'Đã chép!';
+      setTimeout(() => { btn.innerText = 'Sao chép'; }, 2000);
+    }
+
+    function copyNearMissWords() {
+      const btn = document.getElementById('copy-near-miss-btn');
+      if (nearMissWordsList.size === 0) {
+        btn.innerText = 'Trống!';
+        setTimeout(() => { btn.innerText = 'Sao chép'; }, 2000);
+        return;
+      }
+      const lines = [...nearMissWordsList].map(key => {
+        const parts = key.split('-');
+        return parts[0] + ' -> ' + parts.slice(1).join('-');
+      });
+      copyText(lines.join('\n'));
+      btn.innerText = 'Đã chép!';
+      setTimeout(() => { btn.innerText = 'Sao chép'; }, 2000);
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+
+    function openDictionary(word) {
+      window.open(`https://dictionary.cambridge.org/dictionary/english/${encodeURIComponent(word)}`, '_blank');
+    }
+
+    function lookupManualWord() {
+      const word = document.getElementById('dict-input').value.trim();
+      if (word) openDictionary(word);
+    }
+
+    function closeModal() {
+      document.getElementById('stats-modal').classList.remove('active');
+    }
+
+    function closeModalAndRestart() {
+      closeModal();
+      restartTest();
+    }
+
+    // ══ TIMER ══
+    function startTimer() {
+      if (timerInterval) return;
+      timerInterval = setInterval(() => {
+        timeSeconds++;
+        const str = formatTime(timeSeconds);
+        document.getElementById('timer').textContent = str;
+        document.getElementById('modal-timer').textContent = str;
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    }
+
+    function formatTime(s) {
+      const mm = String(Math.floor(s / 60)).padStart(2, '0');
+      const ss = String(s % 60).padStart(2, '0');
+      return `${mm}:${ss}`;
+    }
+
+    // ══ KEYBOARD SHORTCUTS ══
+    document.addEventListener('keydown', (e) => {
+      if (e.code === 'Space' && document.activeElement.tagName !== 'INPUT') {
+        e.preventDefault();
+        togglePlay();
+        return;
+      }
+      if (e.key === 'Alt') {
+        e.preventDefault();
+        replaySegment();
+        return;
+      }
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        skipSegment();
+        return;
+      }
+    });
+  </script>
+</body>
+</html>
