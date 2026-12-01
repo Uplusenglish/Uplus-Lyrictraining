@@ -1,18 +1,31 @@
-# 🎧 Dictation Worksheet Project
+# 🎧 Dictation Worksheet Project (Uplus Lyrictraining)
 
-Dự án tạo và quản lý các bài tập luyện nghe chép chính tả tiếng Anh tương tác.
+Hệ thống tạo và xuất bản các bài tập luyện nghe chép chính tả tiếng Anh tương tác (Karaoke Sync, Auto-Pause, chấm điểm thông minh), quản lý mã nguồn bằng **GitHub** và tự động triển khai trên **Vercel**.
 
-👉 **Vui lòng xem hướng dẫn chi tiết dành cho người mới tại file:**  
-[`HUONG_DAN_SU_DUNG.md`](./HUONG_DAN_SU_DUNG.md)
+👉 **Xem hướng dẫn chi tiết đầy đủ tại:** [`HUONG_DAN_SU_DUNG.md`](./HUONG_DAN_SU_DUNG.md)
 
 ---
 
 ## ⚡ Quick Start
 
-1. **Xem trực tiếp**: Mở file [`index.html`](./index.html) bằng trình duyệt web.
-2. **File mẫu (Templates) có sẵn**:
-   - [`templates/template-audio.html`](./templates/template-audio.html): Dành cho bài nghe dùng file Audio (.mp3) trực tiếp.
-   - [`templates/template-youtube.html`](./templates/template-youtube.html): Dành cho bài nghe nhúng video YouTube.
-3. **Các bài học đã tạo**: Nằm gọn trong thư mục [`lessons/`](./lessons/).
-4. **Tạo bài mới**: Gửi thông tin (Link audio / YouTube + Title + Transcript) cho AI kèm yêu cầu tạo worksheet.
-5. **Deploy (Tùy chọn)**: Chạy `vercel deploy --prod` nếu muốn đẩy bài học lên Vercel.
+1. **Tải dự án về máy (lần đầu):**
+   ```powershell
+   git clone https://github.com/Uplusenglish/Uplus-Lyrictraining.git
+   ```
+2. **Đồng bộ trước khi làm việc:**
+   ```powershell
+   git pull origin main
+   ```
+3. **Tạo bài mới bằng AI:** Mở dự án trong Antigravity IDE (Skill trong `.agents/skills/` sẽ tự kích hoạt) và gửi `TITLE` + `AUDIO_URL` hoặc `YOUTUBE_URL` kèm transcript.
+   - Bài học mới lưu trong [`lessons/`](./lessons/) với tên `kebab-case.html` (sử dụng mẫu tại [`templates/`](./templates/)).
+   - Cập nhật thẻ bài học trong [`index.html`](./index.html). *(Không cần sửa [`vercel.json`](./vercel.json) vì đã có Clean URL tự động).*
+4. **Chạy thử cục bộ (tránh lỗi YouTube Error 153):**
+   ```powershell
+   python -m http.server 3000
+   ```
+5. **Xuất bản lên Web (Auto-Deploy Vercel):**
+   ```powershell
+   git add .
+   git commit -m "Add lesson: <ten-bai-hoc>"
+   git push origin main
+   ```

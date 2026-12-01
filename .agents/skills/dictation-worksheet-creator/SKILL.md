@@ -39,7 +39,7 @@ Kiểm tra người dùng cung cấp 1 trong 2 dạng bài nghe:
 * Nếu là **Video YouTube** → Sử dụng file mẫu `templates/template-youtube.html`.
 
 ### Bước 2: Tạo file HTML bài học mới trong thư mục `lessons/`
-1. **Đặt tên file**: Slug hóa `TITLE` thành `lessons/kebab-case.html` (Ví dụ: *"Smart Cities"* → `lessons/smart-cities.html`).
+1. **Đặt tên file**: Slug hóa `TITLE` thành `lessons/kebab-case.html` — **chỉ dùng chữ thường không dấu, số và dấu gạch ngang `-`** (`[a-z0-9-]`, ví dụ: *"Smart Cities"* → `lessons/smart-cities.html`, *"9.2.1"* → `lessons/9-2-1.html`). File sẽ tự động khớp route động trong `vercel.json` mà **không cần sửa `vercel.json`**.
 2. **Thay thế dữ liệu trong Template**:
    - Thay `<title>` và `<h1 class="header-title">` bằng `TITLE`.
    - Với Audio: thay `src="LINK_AUDIO_MP3_VAO_DAY"` bằng `AUDIO_URL`.
@@ -71,10 +71,17 @@ Thêm thẻ card bài học mới vào bên trong `.lessons-grid` của file `in
 </a>
 ```
 
-### Bước 4: Deploy lên Vercel (Tùy chọn)
-* **Chỉ thực hiện khi người dùng yêu cầu deploy**.
-* Chạy lệnh:
-  ```powershell
-  vercel deploy --prod --yes
-  ```
-* Báo lại link bài học trực tiếp (ví dụ: `https://<your-project>.vercel.app/<slug-bai-hoc>`).
+### Bước 4: Đẩy lên GitHub & Deploy lên Vercel (Tùy chọn)
+* **Chỉ thực hiện khi người dùng yêu cầu push / deploy**.
+* **Cách chuẩn (Khuyên dùng — Auto-Deploy qua GitHub → Vercel):**
+  1. Kiểm tra `git status` để chắc chắn chỉ đưa các file hợp lệ (không lẫn file audio/video tạm).
+  2. Chạy lần lượt:
+     ```powershell
+     git pull --rebase origin main
+     git add lessons/<slug-bai-hoc>.html index.html
+     git commit -m "Add lesson: <TITLE>"
+     git push origin main
+     ```
+  3. Vercel (`uplus-lyrictrainings`) sẽ tự động build và xuất bản bản mới sau ~15–30 giây.
+* **Cách dự phòng (Vercel CLI):** Chỉ chạy `vercel deploy --prod --yes` khi người dùng yêu cầu rõ deploy trực tiếp qua CLI; đồng thời nhắc người dùng nên `git push` để tránh bị lần push Git tiếp theo ghi đè mất bài.
+* Báo lại đường dẫn bài học mới (ví dụ: `/<slug-bai-hoc>` trên tên miền Vercel của dự án).

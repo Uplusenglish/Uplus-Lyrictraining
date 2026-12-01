@@ -1,129 +1,223 @@
 # 🎧 HƯỚNG DẪN SỬ DỤNG DỰ ÁN DICTATION WORKSHEET
 
-Chào mừng bạn đến với dự án **Dictation Worksheet** — Hệ thống tạo bài tập luyện nghe chép chính tả tương tác (phong cách Karaoke đồng bộ audio/video).
+Chào mừng bạn đến với dự án **Uplus Lyrictraining (Dictation Worksheet)** — hệ thống tạo và xuất bản bài tập luyện nghe chép chính tả tiếng Anh tương tác (Karaoke đồng bộ theo chữ, tự động dừng khi gặp ô trống, chấm điểm thông minh).
 
-Tài liệu này giúp bất kỳ ai (dù là người mới) cũng có thể tạo bài học mới và sử dụng ngay lập tức mà không sợ bị nhầm lẫn.
+Tài liệu này hướng dẫn trọn quy trình làm việc chuẩn khi dự án đã được kết nối **GitHub** và **Vercel**: từ lúc tải dự án về máy, tạo bài mới bằng AI, kiểm tra thử cho đến lúc đẩy lên web trực tuyến.
+
+> **Thông tin dự án:**
+> - **GitHub Repository:** `https://github.com/Uplusenglish/Uplus-Lyrictraining` (nhánh chính: `main`)
+> - **Vercel Project:** `uplus-lyrictrainings` (tự động deploy từ GitHub)
+> - **Đường dẫn bài học:** `https://<ten-mien-vercel>/<slug-bai-hoc>` (ví dụ: `/should-schoolchildren-have-jobs`, `/9-2-1`)
 
 ---
 
 ## 📁 1. CẤU TRÚC THƯ MỤC DỰ ÁN
 
 ```text
-dictation/
-├── index.html                       # Trang chủ hiển thị danh sách tất cả bài học
-├── vercel.json                      # Cấu hình đường dẫn sạch (clean URLs) khi deploy
-├── HUONG_DAN_SU_DUNG.md             # File hướng dẫn này
-├── README.md                        # Giới thiệu tổng quan dự án
-├── lessons/                         # 📚 Thư mục lưu trữ các bài học (.html)
-│   ├── should-schoolchildren-have-jobs.html  # Bài mẫu Audio MP3
-│   └── 9-2-1.html                            # Bài mẫu Video YouTube
-├── templates/                       # 🧩 Thư mục chứa các file HTML mẫu (Templates)
-│   ├── template-audio.html          # ⭐ File mẫu chuẩn cho bài nghe Audio MP3
-│   └── template-youtube.html        # ⭐ File mẫu chuẩn cho bài nghe Video YouTube
-├── tools/                           # 🛠️ Gói cài đặt Skill dự phòng
+Uplus-Lyrictraining/
+├── index.html                       # Trang chủ hiển thị danh sách toàn bộ bài học
+├── vercel.json                      # Cấu hình Clean URL tự động cho mọi bài trong lessons/
+├── .gitignore                       # Chặn đẩy nhầm file tạm (.mp3, .m4a, yt-dlp.exe, .vercel/)
+├── HUONG_DAN_SU_DUNG.md             # Tài liệu hướng dẫn chi tiết (file này)
+├── README.md                        # Giới thiệu nhanh dự án
+├── lessons/                         # 📚 Thư mục chứa toàn bộ bài học (.html)
+│   ├── should-schoolchildren-have-jobs.html
+│   ├── the-impact-of-plastic.html
+│   ├── l8-2-1.html
+│   ├── l8-2-2.html
+│   ├── l9-2-2.html
+│   ├── 9-2-1.html
+│   └── 15-4-2.html
+├── templates/                       # 🧩 File HTML mẫu chuẩn (KHÔNG sửa trực tiếp khi tạo bài mới)
+│   ├── template-audio.html          # ⭐ Mẫu chuẩn cho bài nghe Audio MP3
+│   └── template-youtube.html        # ⭐ Mẫu chuẩn cho bài nghe Video YouTube
+├── tools/                           # 🛠️ Gói Skill dự phòng để cài toàn máy
 │   └── dictation-skill-package.zip
-└── .agents/skills/                  # 🤖 Skill tự động hóa & Tài liệu quy chuẩn cho AI
+└── .agents/skills/                  # 🤖 Skill tự động hóa cho AI (tự nhận diện khi mở repo)
     └── dictation-worksheet-creator/
 ```
 
 ---
 
-## 🚀 2. CÁCH HỌC TRỰC TIẾP (OFFLINE & ONLINE)
+## 💻 2. THIẾT LẬP LẦN ĐẦU (CHO NGƯỜI MỚI)
 
-- **Xem trực tiếp trên mạng (Khuyên dùng):** Sau khi deploy lên Vercel (`vercel deploy --prod`), mở trực tiếp link Vercel của dự án.
-- **Học offline trên máy tính:**
-  1. Với các bài dùng file **Audio (.mp3)**: Mở trực tiếp file `.html` bằng trình duyệt web bất kỳ.
-  2. Với các bài dùng **Video YouTube**: Khuyên dùng Live Server (VS Code) hoặc chạy lệnh `python -m http.server 3000` (hoặc xem trực tiếp trên Vercel) để tránh lỗi YouTube **Error 153** do trình duyệt chặn gửi referrer khi mở file cục bộ (`file:///`).
+Bạn chỉ cần làm bước này **1 lần duy nhất** trên máy tính mới:
+
+### Bước 1: Cài đặt công cụ cần thiết
+- Đảm bảo máy đã cài **Git** (kiểm tra bằng lệnh `git --version`).
+- Đã được cấp quyền truy cập (Collaborator) vào repo GitHub `Uplusenglish/Uplus-Lyrictraining`.
+
+### Bước 2: Tải dự án từ GitHub về máy (Clone)
+Mở Terminal / PowerShell tại thư mục bạn muốn lưu dự án và chạy:
+
+```powershell
+git clone https://github.com/Uplusenglish/Uplus-Lyrictraining.git
+cd Uplus-Lyrictraining
+```
+
+### Bước 3: Mở dự án bằng Antigravity IDE / VS Code
+- Mở thư mục `Uplus-Lyrictraining` vừa clone.
+- Vì dự án đã tích hợp sẵn `.agents/skills/dictation-worksheet-creator/`, **AI trong Antigravity sẽ tự động nhận diện Skill** mà không cần cài đặt thêm gì!
+
+> [!TIP]
+> **Muốn dùng Skill ở các thư mục/dự án khác trên máy?**  
+> Giải nén file [`tools/dictation-skill-package.zip`](./tools/dictation-skill-package.zip) vào thư mục Skill cá nhân:
+> - **Windows:** `C:\Users\<Ten_User>\.gemini\config\skills\`
+> - **Mac/Linux:** `~/.gemini/config/skills/`
 
 ---
 
-## 📝 3. HƯỚNG DẪN TẠO BÀI HỌC MỚI (DÙNG AI)
+## 🔄 3. QUY TRÌNH LÀM VIỆC CHUẨN (HẰNG NGÀY)
 
-Để tạo 1 bài nghe mới, bạn chỉ cần mở AI (Chatbot/Assistant) và copy đoạn Prompt mẫu dưới đây, **điền thông tin bài học thật** rồi gửi cho AI:
+Mỗi khi cần thêm bài học mới hoặc chỉnh sửa, luôn đi theo đúng **4 bước** sau:
 
-### 💡 Mẫu Prompt 1: Tạo từ file Audio `.mp3` (dùng `template-audio.html`)
 ```text
-Tạo giúp mình 1 bài Dictation Worksheet mới (dùng template-audio.html) với thông tin sau:
+1. git pull  ──▶  2. Nhờ AI tạo bài  ──▶  3. Chạy thử kiểm tra  ──▶  4. git push (Vercel tự deploy)
+```
 
-TITLE = [Điền tên bài nghe, ví dụ: 6 Minute English - Climate Change]
-AUDIO_URL = [Điền link file mp3 thật, ví dụ: https://example.com/audio/climate-change.mp3]
+### 🔹 Bước 1: Đồng bộ code mới nhất (`git pull`) — BẮT BUỘC
+Trước khi tạo bài mới, **luôn kéo bản mới nhất từ GitHub về** để tránh xung đột (đặc biệt là file `index.html`) khi nhiều người cùng làm việc:
+
+```powershell
+git pull origin main
+```
+
+---
+
+### 🔹 Bước 2: Tạo bài học mới bằng AI
+Mở khung chat AI trong dự án, copy một trong hai mẫu prompt dưới đây, điền thông tin thật rồi gửi:
+
+#### 🎵 Mẫu A: Bài nghe từ file Audio `.mp3`
+```text
+Tạo giúp mình 1 bài Dictation Worksheet mới (dùng templates/template-audio.html):
+
+TITLE = [Tên bài nghe, ví dụ: 6 Minute English - Climate Change]
+AUDIO_URL = [Link file .mp3 công khai, ví dụ: https://example.com/climate-change.mp3]
 
 TRANSCRIPT_DATA = [
   { "id": 1, "start": 0.0, "end": 5.2, "text": "NEIL: Hello and welcome to 6 Minute English." },
-  { "id": 2, "start": 5.3, "end": 9.8, "text": "BETH: I'm Beth and today we are discussing climate change." }
+  { "id": 2, "start": 5.3, "end": 9.8, "text": "BETH: Today we are discussing climate change." }
 ]
-```
-
-### 💡 Mẫu Prompt 2: Tạo từ Video YouTube (dùng `template-youtube.html`)
-*(Xem mã nguồn mẫu trong file `template-youtube.html` và spec tại `dictation_youtube_prompt.md`)*
-```text
-Tạo giúp mình 1 bài Dictation Worksheet từ video YouTube (dùng template-youtube.html):
-
-TITLE = [BẮT BUỘC: Điền tên bài nghe, ví dụ: IELTS Listening Practice Test 1]
-YOUTUBE_URL = [BẮT BUỘC: Dán link video YouTube THẬT của bài nghe, ví dụ: https://www.youtube.com/watch?v=xxxxxxxxxxx]
 
 Yêu cầu:
-- Tự động bóc tách phụ đề từ YouTube sang mốc thời gian transcript giúp mình.
-- Sử dụng mẫu template-youtube.html có nhúng YouTube Player API ở sidebar.
-- TUYỆT ĐỐI KHÔNG dùng link/ID mẫu.
+- Lưu file vào thư mục lessons/ theo tên chuẩn kebab-case.
+- Cập nhật thẻ bài học mới vào index.html.
+```
+
+#### 🎬 Mẫu B: Bài nghe từ Video YouTube
+```text
+Tạo giúp mình 1 bài Dictation Worksheet từ video YouTube (dùng templates/template-youtube.html):
+
+TITLE = [BẮT BUỘC: Tên bài nghe, ví dụ: IELTS Listening Practice Test 1]
+YOUTUBE_URL = [BẮT BUỘC: Link YouTube thật, ví dụ: https://www.youtube.com/watch?v=xxxxxxxxxxx]
+
+Yêu cầu:
+- Tự bóc tách phụ đề/timestamp từ YouTube (hoặc khớp theo kịch bản mình gửi kèm bên dưới).
+- Loại bỏ các câu dẫn hướng dẫn thi ngoài lề của Narrator nếu có.
+- (Tuỳ chọn) Nếu mình gửi kèm danh sách từ gạch chân/PDF, đưa các từ đó vào skipWords để không đục lỗ.
+- Lưu file vào thư mục lessons/ và cập nhật thẻ bài mới trong index.html.
 ```
 
 > [!WARNING]
-> **LƯU Ý QUAN TRỌNG VỀ LINK YOUTUBE:**
-> - Luôn luôn thay `YOUTUBE_URL` bằng đường link video thật của bài học cần làm.
-> - Nếu chưa có link video thật, hãy yêu cầu người giao việc cung cấp trước, **tuyệt đối không để trống hoặc giữ nguyên video mẫu**.
+> **2 quy tắc bắt buộc khi tạo bài:**
+> 1. **Tên file phải là `kebab-case`** (chỉ gồm chữ thường `a-z`, số `0-9` và dấu gạch ngang `-`, không dấu tiếng Việt, không khoảng trắng). Ví dụ: `lessons/smart-cities.html`, `lessons/15-4-2.html`.
+> 2. **Không dùng link/ID YouTube mẫu.** Nếu chưa có link video thật, cần lấy link thật trước khi tạo bài.
 
-### 🌐 Yêu cầu Deploy lên Web
-Nếu muốn đưa bài học lên Vercel để học sinh/bạn bè truy cập ngay, hãy thêm câu này vào cuối prompt gửi AI:
-```text
--> Hãy thêm route bài này vào vercel.json và deploy lên Vercel giúp mình nhé!
+---
+
+### 🔹 Bước 3: Chạy thử & Nghiệm thu trên máy (30 giây)
+
+Để test đúng như môi trường web thật (đặc biệt là tránh lỗi YouTube **Error 153** khi mở trực tiếp bằng `file:///`), hãy bật một máy chủ cục bộ nhanh:
+
+```powershell
+python -m http.server 3000
+```
+*(Hoặc bấm nút **Go Live** nếu dùng extension Live Server trong VS Code).*
+
+Sau đó mở trình duyệt vào `http://localhost:3000` (hoặc `http://localhost:3000/lessons/<ten-file>.html`) và kiểm tra nhanh 4 điểm:
+
+1. **Đúng nguồn phát:** Bấm Play, kiểm tra đúng Audio/Video của bài cần làm.
+2. **Hiển thị ổn định:** Video YouTube phát bình thường, không màn hình đen hay báo Error 153.
+3. **Tương tác chuẩn:** Chữ chạy karaoke theo tiếng, đến cuối câu chưa điền đủ thì tự dừng, gõ thử 1 từ nhấn `Enter` để kiểm tra chấm điểm.
+4. **Liên kết trang chủ:** Trên `index.html` đã có thẻ bài mới, bấm vào đúng đường dẫn `/<slug-bai-hoc>`, và trong bài có nút `← Trang chủ`.
+
+---
+
+### 🔹 Bước 4: Đẩy lên GitHub để tự động Deploy lên Vercel
+
+Khi bài đã ổn, chạy 3 lệnh Git sau để lưu lịch sử và đưa bài lên mạng:
+
+```powershell
+git add .
+git commit -m "Add lesson: <tên-bài-học>"
+git push origin main
 ```
 
----
+*(Hoặc bạn có thể nhắn trực tiếp cho AI: **"Kiểm tra `git status`, commit và push lên GitHub giúp mình nhé!"**).*
 
-## ✅ 4. CHECKLIST NGHIỆM THU TRƯỚC KHI BÀN GIAO (30 GIÂY)
-
-Khi người khác hoặc AI bàn giao bài học mới, hãy kiểm tra nhanh 4 bước sau:
-
-1. **Kiểm tra Video/Audio:** Bấm nút Play, kiểm tra xem có đúng là bài học không.
-2. **Kiểm tra hiển thị:** Video/Audio có phát trơn tru không (không bị báo màn hình đen "Error 153").
-3. **Kiểm tra tương tác:** Chờ chữ chạy theo kiểu karaoke, gõ thử 1 từ vào ô trống và nhấn Enter xem có tự dừng và nhận đáp án không.
-4. **Kiểm tra liên kết:** Đã có nút `← Trang chủ` ở đầu trang và đã thêm thẻ bài mới trong `index.html` chưa.
+Sau khi `git push` thành công, **Vercel sẽ tự động nhận thay đổi từ GitHub và deploy bản mới trong khoảng 15–30 giây**.
 
 ---
 
-## 🛠️ 5. TÍNH NĂNG NỔI BẬT CỦA BÀI HỌC
+## 🌐 4. CÁCH HOẠT ĐỘNG CỦA VERCEL & CLEAN URL
 
-- **Karaoke Sync**: Chữ tự động tô màu theo đúng mốc thời gian audio/video phát.
-- **Tự động tạm dừng (Auto-Pause)**: Audio/video tự động dừng lại khi đến vị trí có từ cần điền.
-- **Chấm điểm thông minh**: Phân biệt đúng tuyệt đối, gần đúng (Near-miss) và gõ sai.
-- **Phím tắt tiện lợi**:
-  - `Space`: Phát / Tạm dừng audio.
-  - `Alt`: Phát lại câu hiện tại (Replay).
-  - `Tab`: Bỏ qua ô trống hiện tại.
-- **Tra từ điển**: Click vào từ vựng sai/bỏ qua để tra trực tiếp trên từ điển Cambridge.
+### 🚀 Hai cách Deploy lên Vercel
+
+| Phương thức | Cách thực hiện | Khi nào nên dùng |
+| :--- | :--- | :--- |
+| **Cách 1: Auto-Deploy qua Git (Khuyên dùng)** | `git push origin main` | **Mặc định cho mọi trường hợp.** Đảm bảo GitHub và web Vercel luôn đồng bộ 100%, không lo mất bài của thành viên khác. |
+| **Cách 2: Deploy qua Vercel CLI (Dự phòng)** | `vercel deploy --prod` | Chỉ dùng khi cần test gấp hoặc GitHub đang lỗi kết nối. |
+
+> [!CAUTION]
+> **Lưu ý khi dùng `vercel deploy --prod`:**  
+> Nếu bạn deploy bằng CLI mà **quên `git push`**, thì ngay khi có người khác (hoặc chính bạn) push một commit mới lên GitHub, Vercel sẽ build lại theo code trên GitHub và **bài bạn deploy tay sẽ bị mất khỏi web**. Vì vậy hãy luôn ưu tiên đẩy qua Git!
+
+### 🔗 Clean URL tự động (`vercel.json`)
+File [`vercel.json`](./vercel.json) đã được cấu hình sẵn quy tắc động:
+```json
+{ "src": "/([a-zA-Z0-9-]+)", "dest": "/lessons/$1.html" }
+```
+👉 **Ý nghĩa:** Bạn **KHÔNG cần sửa `vercel.json`** mỗi khi thêm bài mới! Chỉ cần tạo file `lessons/ten-bai-hoc.html` (chỉ chứa chữ cái không dấu, số và dấu `-`), web sẽ tự động nhận đường dẫn gọn đẹp:
+- File: `lessons/my-new-lesson.html`
+- Link truy cập: `https://<ten-mien-vercel>/my-new-lesson`
+- Link trong `index.html`: `<a href="/my-new-lesson" class="lesson-card">`
 
 ---
 
-## 🤝 6. ĐÓNG GÓP & PHÁT TRIỂN
+## 🎓 5. TÍNH NĂNG & PHÍM TẮT KHI HỌC
 
-Mọi bài học mới được tạo theo định dạng `<ten-bai-hoc>.html` nên được tự động liên kết thẻ bài học trong file `index.html` để xuất hiện trên trang chủ.
+- **Karaoke Sync:** Chữ tự động đổi màu khớp theo tiến độ âm thanh đang phát.
+- **Tự động tạm dừng (Auto-Pause):** Audio/Video tự dừng ở cuối đoạn nếu còn ô trống chưa điền xong; sau khi điền xong sẽ tự lùi nhẹ để bạn bắt nhịp nghe tiếp.
+- **3 mức độ khó & điều chỉnh tốc độ:** Dễ (`20%`), Trung bình (`40%`), Khó (`70%`) và tốc độ từ `0.5×` đến `1.5×`.
+- **Chấm điểm thông minh:** Phân biệt **Đúng tuyệt đối**, **Gần đúng (Near-miss)** theo khoảng cách chính tả (Levenshtein), và **Sai/Bỏ qua**.
+- **Tra từ điển nhanh:** Click tra từ trực tiếp trên từ điển Cambridge và sao chép nhanh danh sách từ cần ôn.
+- **Phím tắt tiện lợi:**
+  - `Space`: Phát / Tạm dừng (khi không đặt con trỏ trong ô nhập chữ).
+  - `Alt`: Nghe lại (tua lùi 7 giây).
+  - `Tab`: Bỏ qua ô hiện tại và hiện đáp án đúng.
+  - `Enter`: Xác nhận từ vừa gõ.
 
 ---
 
-## 📦 7. HƯỚNG DẪN CHUYỂN GIAO SKILL CHO NGƯỜI KHÁC
+## 🛟 6. XỬ LÝ CÁC LỖI THƯỜNG GẶP (TROUBLESHOOTING)
 
-Bạn có thể chuyển giao trọn gói công cụ này cho bạn bè, đồng nghiệp hoặc học viên theo **2 cách cực kỳ đơn giản**:
+### 1. Lỗi không `git push` được (`rejected - fetch first`) hoặc xung đột file `index.html`
+**Nguyên nhân:** Có người khác vừa đẩy bài mới lên GitHub trước bạn.  
+**Cách xử lý:**
+```powershell
+git pull --rebase origin main
+```
+Nếu Git báo conflict (thường chỉ xảy ra ở `index.html` do 2 người cùng thêm thẻ bài mới ở cuối danh sách), hãy mở file hoặc nhờ AI: *"Xử lý giúp mình git conflict ở `index.html`, giữ lại cả hai bài học rồi push lên nhé!"*.
 
-### Cách 1: Gửi nguyên thư mục dự án (Tự động kích hoạt 100% - Khuyên dùng)
-Trong thư mục dự án đã có sẵn folder `.agents/skills/dictation-worksheet-creator/`.  
-👉 Người nhận chỉ cần tải nguyên thư mục `dictation` về máy và mở bằng Antigravity IDE: **Skill sẽ tự động được nhận diện (Auto-discovered) mà không cần cài đặt thêm bất kỳ thứ gì!**
+### 2. Mở bài YouTube bị màn hình đen hoặc báo `Error 153`
+**Nguyên nhân:** Mở trực tiếp file HTML bằng đường dẫn `file:///...` khiến trình duyệt không gửi thông tin Referrer cho YouTube.  
+**Cách xử lý:** Luôn xem qua **link Vercel** hoặc chạy máy chủ local (`python -m http.server 3000` / VS Code Live Server).
 
-### Cách 2: Gửi file gói `tools/dictation-skill-package.zip` (Để dùng trên toàn máy tính)
-Nếu người nhận muốn AI của họ ở bất kỳ project nào cũng biết tạo Dictation:
-1. Gửi cho họ file [`tools/dictation-skill-package.zip`](./tools/dictation-skill-package.zip).
-2. Họ chỉ cần giải nén thư mục `dictation-worksheet-creator` vào thư mục Skill cá nhân của họ:
-   - **Windows:** `C:\Users\<Tên_User>\.gemini\config\skills\`
-   - **Mac/Linux:** `~/.gemini/config/skills/`
-3. Khởi động lại Antigravity/Gemini — AI sẽ tự động kích hoạt skill `dictation-worksheet-creator` vĩnh viễn!
+### 3. Mở link bài mới trên Vercel bị lỗi `404 NOT_FOUND`
+Kiểm tra 3 lý do phổ biến nhất:
+1. Tên file trong `lessons/` có chứa **dấu chấm (`.`), gạch dưới (`_`) hoặc khoảng trắng** không? (Rule trong `vercel.json` chỉ khớp `[a-zA-Z0-9-]`, ví dụ dùng `9-2-1.html` thay vì `9.2.1.html`).
+2. File đã được `git add`, `git commit`, và `git push origin main` thành công chưa?
+3. Kiểm tra thẻ `href` trong `index.html` có khớp chính xác tên file trong `lessons/` không (ví dụ `href="/9-2-1"` khớp `lessons/9-2-1.html`).
 
+### 4. Đẩy nhầm file audio/video nặng hoặc file tạm lên Git?
+File [`.gitignore`](./.gitignore) đã tự động bỏ qua `.vercel/`, `yt-dlp.exe`, `*.mp3`, `*.m4a`, `*.wav`, `*.aac`. Trước khi commit, bạn nên chạy nhanh `git status` để chắc chắn chỉ commit các file HTML bài học và `index.html`.
