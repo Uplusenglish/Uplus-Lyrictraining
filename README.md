@@ -20,8 +20,8 @@ Hệ thống tạo và xuất bản các bài tập luyện nghe chép chính t�
    - Bài học mới lưu trong [`lessons/`](./lessons/) với tên `kebab-case.html` (sử dụng mẫu tại [`templates/`](./templates/)).
    - Cập nhật thẻ bài học trong [`index.html`](./index.html). *(Không cần sửa [`vercel.json`](./vercel.json) vì đã có Clean URL tự động).*
 4. **Chạy thử cục bộ (tránh lỗi YouTube Error 153):**
-   ```powershell
-   python -m http.server 3000
+   ```bash
+   python -m http.server 3000   # Windows (Mac dùng: python3 -m http.server 3000)
    ```
 5. **Xuất bản lên Web (Auto-Deploy Vercel):**
    ```powershell

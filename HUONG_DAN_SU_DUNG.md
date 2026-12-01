@@ -44,21 +44,34 @@ Uplus-Lyrictraining/
 Bạn chỉ cần làm bước này **1 lần duy nhất** trên máy tính mới:
 
 ### Bước 1: Cài đặt Git & Cấp quyền GitHub
-1. **Kiểm tra máy đã có Git chưa:** Mở CMD / PowerShell và gõ:
-   ```powershell
+1. **Kiểm tra máy đã có Git chưa:** Mở **CMD / PowerShell** (Windows) hoặc **Terminal** (Mac: nhấn `Cmd + Space` → gõ `Terminal`) và chạy:
+   ```bash
    git --version
    ```
-   - Nếu hiện số phiên bản (ví dụ `git version 2.xx.x`) → Máy đã có sẵn Git, chuyển sang Bước 2.
-   - Nếu báo lỗi `'git' is not recognized...` → Cài Git (chỉ mất ~1 phút) bằng **1 trong 2 cách**:
-     - **Cách nhanh (Windows 10/11):** Chạy lệnh sau trong CMD / PowerShell:
-       ```powershell
-       winget install --id Git.Git -e --source winget
-       ```
-     - **Cách thủ công:** Tải bộ cài tại [git-scm.com/downloads](https://git-scm.com/downloads), mở file cài đặt và bấm **Next** đến khi hoàn tất.
+   - Nếu hiện số phiên bản (ví dụ `git version 2.xx.x`) → Máy đã có sẵn Git, chuyển sang mục 2 bên dưới.
+   - Nếu chưa có Git → Cài nhanh theo hệ điều hành của bạn:
+
+   **🪟 Trên Windows (chỉ mất ~1 phút):**
+   - **Cách nhanh (Windows 10/11):** Chạy lệnh sau trong CMD / PowerShell:
+     ```powershell
+     winget install --id Git.Git -e --source winget
+     ```
+   - **Cách thủ công:** Tải bộ cài tại [git-scm.com/downloads](https://git-scm.com/downloads), mở file cài đặt và bấm **Next** đến khi hoàn tất.
    - Cài xong **tắt cửa sổ CMD/PowerShell rồi mở lại** để lệnh `git` có hiệu lực.
 
+   **🍎 Trên macOS (Mac):**
+   - Khi bạn gõ `git --version` lần đầu trên máy Mac chưa cài Git, hệ thống sẽ **tự hiện hộp thoại mời cài Xcode Command Line Tools** → chỉ cần bấm **Install** và chờ cài xong.
+   - Hoặc tự kích hoạt cài bằng lệnh trong Terminal:
+     ```bash
+     xcode-select --install
+     ```
+   - *(Nếu máy đã cài Homebrew, cũng có thể chạy `brew install git`).*
+   - Cài xong **tắt Terminal rồi mở lại**, gõ `git --version` thấy hiện số phiên bản là thành công.
+
 2. **Đăng nhập / Cấp quyền truy cập repo GitHub (`Uplusenglish/Uplus-Lyrictraining`):**
-   - **Nếu máy chưa từng dùng GitHub:** Khi chạy `git push` lần đầu, cửa sổ trình duyệt sẽ hiện ra → đăng nhập bằng tài khoản GitHub của trung tâm (`upload10.uplus@gmail.com`).
+   - **Nếu máy chưa từng dùng GitHub:**
+     - **Windows:** Khi chạy `git push` lần đầu, cửa sổ trình duyệt sẽ tự bật ra → đăng nhập bằng tài khoản GitHub của trung tâm (`upload10.uplus@gmail.com`).
+     - **macOS:** Nên đăng nhập GitHub trực tiếp ngay trong **Antigravity IDE / VS Code** (bấm biểu tượng tài khoản góc dưới bên trái → *Sign in with GitHub*) hoặc dùng GitHub CLI (`brew install gh && gh auth login`), chọn đăng nhập qua trình duyệt bằng tài khoản trung tâm (`upload10.uplus@gmail.com`) *(lưu ý: GitHub không còn hỗ trợ nhập mật khẩu trực tiếp trong Terminal Mac)*.
 
 > [!IMPORTANT]
 > **Ngoại lệ — Nếu máy bạn đã đăng nhập sẵn tài khoản GitHub cá nhân từ trước:**  
@@ -150,8 +163,12 @@ Yêu cầu:
 
 Để test đúng như môi trường web thật (đặc biệt là tránh lỗi YouTube **Error 153** khi mở trực tiếp bằng `file:///`), hãy bật một máy chủ cục bộ nhanh:
 
-```powershell
+```bash
+# Trên Windows:
 python -m http.server 3000
+
+# Trên macOS (Mac):
+python3 -m http.server 3000
 ```
 *(Hoặc bấm nút **Go Live** nếu dùng extension Live Server trong VS Code).*
 
@@ -214,7 +231,7 @@ File [`vercel.json`](./vercel.json) đã được cấu hình sẵn quy tắc đ
 - **Tra từ điển nhanh:** Click tra từ trực tiếp trên từ điển Cambridge và sao chép nhanh danh sách từ cần ôn.
 - **Phím tắt tiện lợi:**
   - `Space`: Phát / Tạm dừng (khi không đặt con trỏ trong ô nhập chữ).
-  - `Alt`: Nghe lại (tua lùi 7 giây).
+  - `Alt` *(Mac: `Option`)*: Nghe lại (tua lùi 7 giây).
   - `Tab`: Bỏ qua ô hiện tại và hiện đáp án đúng.
   - `Enter`: Xác nhận từ vừa gõ.
 
@@ -232,7 +249,7 @@ Nếu Git báo conflict (thường chỉ xảy ra ở `index.html` do 2 người
 
 ### 2. Mở bài YouTube bị màn hình đen hoặc báo `Error 153`
 **Nguyên nhân:** Mở trực tiếp file HTML bằng đường dẫn `file:///...` khiến trình duyệt không gửi thông tin Referrer cho YouTube.  
-**Cách xử lý:** Luôn xem qua **link Vercel** hoặc chạy máy chủ local (`python -m http.server 3000` / VS Code Live Server).
+**Cách xử lý:** Luôn xem qua **link Vercel** hoặc chạy máy chủ local (`python -m http.server 3000` trên Windows / `python3 -m http.server 3000` trên Mac / VS Code Live Server).
 
 ### 3. Mở link bài mới trên Vercel bị lỗi `404 NOT_FOUND`
 Kiểm tra 3 lý do phổ biến nhất:
