@@ -1,0 +1,25 @@
+# System & Deployment
+.vercel/
+.DS_Store
+Thumbs.db
+__pycache__/
+*.pyc
+
+# Executables & Binaries
+yt-dlp.exe
+tools/yt-dlp.exe
+
+# Temporary Media Files
+*.m4a
+*.mp3
+*.wav
+*.aac
+assets/*.m4a
+assets/*.mp3
+assets/*.wav
+assets/*.aac
+
+# Temporary Scripts
+test.js
+
+.vercel

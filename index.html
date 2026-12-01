@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luyện Nghe Tiếng Anh — Dictation</title>
+  <meta name="description" content="Luyện nghe và điền từ tiếng Anh theo phong cách karaoke. Chọn bài học phù hợp với trình độ của bạn.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --pink:    #D53F8C;
+      --pink-lt: #FBD1DC;
+      --blue-lt: #E4EFFC;
+      --blue:    #63B3ED;
+      --bg:      #F7FAFC;
+      --white:   #FFFFFF;
+      --text:    #2D3748;
+      --muted:   #718096;
+      --radius:  20px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      background: linear-gradient(135deg, #FBD1DC 0%, #E4EFFC 60%, #B8D7F5 100%);
+      padding: 64px 24px 80px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 40%, rgba(213,63,140,0.12) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255,255,255,0.7);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(213,63,140,0.2);
+      padding: 6px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--pink);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .hero h1 span { color: var(--pink); }
+    .hero p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.7;
+    }
+
+    /* ── FEATURES ROW ── */
+    .features {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 28px 24px;
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .feature-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--white);
+      border-radius: 999px;
+      padding: 8px 16px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--text);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .feature-chip .icon { font-size: 1rem; }
+
+    /* ── LESSONS GRID ── */
+    .lessons-section {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 0 24px 80px;
+    }
+    .section-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .section-title::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--pink-lt), transparent);
+      border-radius: 2px;
+    }
+
+    .lessons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .lesson-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-decoration: none;
+      color: inherit;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+      border: 2px solid transparent;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .lesson-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: var(--card-accent, linear-gradient(90deg, var(--pink), var(--blue)));
+    }
+    .lesson-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 28px rgba(0,0,0,0.11);
+      border-color: var(--pink-lt);
+    }
+
+    .lesson-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--pink-lt);
+      color: var(--pink);
+      width: fit-content;
+    }
+    .lesson-tag.blue { background: var(--blue-lt); color: #2B6CB0; }
+    .lesson-tag.green { background: #C6F6D5; color: #276749; }
+
+    .lesson-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .lesson-meta {
+      display: flex;
+      gap: 14px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .lesson-meta span {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .lesson-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid var(--bg);
+    }
+    .difficulty-bar {
+      display: flex;
+      gap: 4px;
+    }
+    .difficulty-bar span {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      background: var(--bg);
+    }
+    .difficulty-bar.easy span:nth-child(1) { background: #68D391; }
+    .difficulty-bar.medium span:nth-child(1),
+    .difficulty-bar.medium span:nth-child(2) { background: #F6AD55; }
+    .difficulty-bar.hard span { background: #FC8181; }
+
+    .lesson-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--pink-lt), var(--blue-lt));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .lesson-card:hover .lesson-arrow {
+      background: linear-gradient(135deg, var(--pink), var(--blue));
+      color: white;
+      transform: scale(1.1);
+    }
+
+    /* COMING SOON card */
+    .lesson-card.coming-soon {
+      opacity: 0.55;
+      pointer-events: none;
+      border-style: dashed;
+      border-color: #CBD5E0;
+    }
+    .lesson-card.coming-soon::before { background: #CBD5E0; }
+
+    /* ── FOOTER ── */
+    footer {
+      text-align: center;
+      padding: 24px;
+      font-size: 0.82rem;
+      color: var(--muted);
+      border-top: 1px solid #EDF2F7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-badge">🎧 Karaoke Dictation</div>
+    <h1>Luyện Nghe<br><span>Tiếng Anh</span> Mỗi Ngày</h1>
+    <p>Nghe audio, tô màu karaoke theo từng chữ, điền vào chỗ trống — cách học hiệu quả nhất để nâng kỹ năng nghe.</p>
+  </div>
+
+  <!-- FEATURE CHIPS -->
+  <div class="features">
+    <div class="feature-chip"><span class="icon">🎤</span> Karaoke sync</div>
+    <div class="feature-chip"><span class="icon">⏸️</span> Tự dừng khi cần điền</div>
+    <div class="feature-chip"><span class="icon">⌨️</span> Tab để bỏ qua</div>
+    <div class="feature-chip"><span class="icon">📊</span> Chấm điểm tự động</div>
+    <div class="feature-chip"><span class="icon">🔁</span> Replay 7 giây</div>
+  </div>
+
+  <!-- LESSONS -->
+  <div class="lessons-section">
+    <div class="section-title">📚 Chọn bài học</div>
+    <div class="lessons-grid">
+
+      <!-- Bài mẫu 1: Audio MP3 -->
+      <a href="/should-schoolchildren-have-jobs" class="lesson-card">
+        <div class="lesson-tag">🎧 Mẫu Audio · BBC 6 Minute English</div>
+        <div class="lesson-title">Should schoolchildren have jobs?</div>
+        <div class="lesson-meta">
+          <span>⏱️ ~6 phút</span>
+          <span>📝 B1–B2</span>
+        </div>
+        <div class="lesson-footer">
+          <div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:4px;">Độ khó</div>
+            <div class="difficulty-bar medium">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="lesson-arrow">▶</div>
+        </div>
+      </a>
+
+      <!-- Bài mẫu 2: Video YouTube -->
+      <a href="/9-2-1" class="lesson-card" style="--card-accent: linear-gradient(90deg,#F687B3,#63B3ED)">
+        <div class="lesson-tag blue">📺 Mẫu YouTube · IELTS Listening</div>
+        <div class="lesson-title">9.2.1</div>
+        <div class="lesson-meta">
+          <span>⏱️ ~4 phút</span>
+          <span>📝 B1–B2</span>
+        </div>
+        <div class="lesson-footer">
+          <div>
+            <div style="font-size:0.72rem;color:var(--muted);margin-bottom:4px;">Độ khó</div>
+            <div class="difficulty-bar medium">
+              <span></span><span></span><span></span>
+            </div>
+          </div>
+          <div class="lesson-arrow">▶</div>
+        </div>
+      </a>
+
+      <!-- Coming Soon -->
+      <div class="lesson-card coming-soon">
+        <div class="lesson-tag">🔒 Sắp ra mắt</div>
+        <div class="lesson-title">Thêm bài học mới đang được chuẩn bị...</div>
+        <div class="lesson-meta">
+          <span>⏱️ —</span>
+          <span>📝 —</span>
+        </div>
+        <div class="lesson-footer">
+          <div class="difficulty-bar">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="lesson-arrow">🔒</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    🎧 Luyện nghe mỗi ngày — tiến bộ mỗi tuần · Made with ❤️
+  </footer>
+
+</body>
+</html>

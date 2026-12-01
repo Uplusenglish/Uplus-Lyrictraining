@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "index.html", "use": "@vercel/static" },
+    { "src": "lessons/*.html", "use": "@vercel/static" },
+    { "src": "templates/*.html", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/", "dest": "/index.html" },
+    { "src": "/should-schoolchildren-have-jobs", "dest": "/lessons/should-schoolchildren-have-jobs.html" },
+    { "src": "/9-2-1", "dest": "/lessons/9-2-1.html" },
+    { "src": "/([a-zA-Z0-9-]+)", "dest": "/lessons/$1.html" },
+    { "src": "/(.*)", "dest": "/$1" }
+  ]
+}
