@@ -4,6 +4,8 @@ Hệ thống tạo và xuất bản các bài tập luyện nghe chép chính t�
 
 👉 **Xem hướng dẫn chi tiết đầy đủ tại:** [`HUONG_DAN_SU_DUNG.md`](./HUONG_DAN_SU_DUNG.md)
 
+> 💡 **Chưa biết dùng Git / GitHub?** Đừng lo — từ bước đăng nhập GitHub lần đầu, `git pull` mỗi khi làm bài mới cho đến `commit` & `push` lên web, bạn cứ **nhắn trực tiếp cho Antigravity làm giúp nhé!**
+
 ---
 
 ## ⚡ Quick Start

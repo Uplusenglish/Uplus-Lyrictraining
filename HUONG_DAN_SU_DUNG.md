@@ -9,6 +9,14 @@ Tài liệu này hướng dẫn trọn quy trình làm việc chuẩn khi dự �
 > - **Vercel Project:** `uplus-lyrictrainings` (tự động deploy từ GitHub)
 > - **Đường dẫn bài học:** `https://<ten-mien-vercel>/<slug-bai-hoc>` (ví dụ: `/should-schoolchildren-have-jobs`, `/9-2-1`)
 
+> [!TIP]
+> **🤖 Dành cho người chưa biết dùng Git / GitHub:**  
+> Bạn **không cần nhớ bất kỳ câu lệnh Git nào**! Mọi thao tác như đăng nhập GitHub, tải bản mới nhất (`git pull`) trước khi làm bài, hay lưu và đẩy bài lên web (`git commit` & `git push`), **Antigravity đều có thể làm giúp bạn**.  
+> Nếu không biết làm hoặc gặp lỗi, bạn chỉ cần mở khung chat và nhắn thẳng cho **Antigravity**:
+> - Lần đầu cài đặt: *"Hướng dẫn mình cài Git và đăng nhập GitHub trên máy này nhé"*
+> - Trước mỗi lần làm bài mới: *"Pull code mới nhất về giúp mình nhé"*
+> - Sau khi làm xong bài: *"Commit và push bài mới lên GitHub giúp mình nhé"*
+
 ---
 
 ## 📁 1. CẤU TRÚC THƯ MỤC DỰ ÁN
@@ -26,6 +34,7 @@ Uplus-Lyrictraining/
 │   ├── l8-2-1.html
 │   ├── l8-2-2.html
 │   ├── l9-2-2.html
+│   ├── l90.html
 │   ├── 9-2-1.html
 │   └── 15-4-2.html
 ├── templates/                       # 🧩 File HTML mẫu chuẩn (KHÔNG sửa trực tiếp khi tạo bài mới)
@@ -68,10 +77,23 @@ Bạn chỉ cần làm bước này **1 lần duy nhất** trên máy tính mớ
    - *(Nếu máy đã cài Homebrew, cũng có thể chạy `brew install git`).*
    - Cài xong **tắt Terminal rồi mở lại**, gõ `git --version` thấy hiện số phiên bản là thành công.
 
-2. **Đăng nhập / Cấp quyền truy cập repo GitHub (`Uplusenglish/Uplus-Lyrictraining`):**
-   - **Nếu máy chưa từng dùng GitHub:**
-     - **Windows:** Khi chạy `git push` lần đầu, cửa sổ trình duyệt sẽ tự bật ra → đăng nhập bằng tài khoản GitHub của trung tâm (`upload10.uplus@gmail.com`).
-     - **macOS:** Nên đăng nhập GitHub trực tiếp ngay trong **Antigravity IDE / VS Code** (bấm biểu tượng tài khoản góc dưới bên trái → *Sign in with GitHub*) hoặc dùng GitHub CLI (`brew install gh && gh auth login`), chọn đăng nhập qua trình duyệt bằng tài khoản trung tâm (`upload10.uplus@gmail.com`) *(lưu ý: GitHub không còn hỗ trợ nhập mật khẩu trực tiếp trong Terminal Mac)*.
+2. **Đăng nhập GitHub trên máy local & Cấp quyền truy cập repo (`Uplusenglish/Uplus-Lyrictraining`):**
+   - **Bước 2a — Khai báo tên và email Git trên máy (chỉ cần chạy 1 lần duy nhất):**
+     ```bash
+     git config --global user.name "Ten cua ban"
+     git config --global user.email "email-github-cua-ban@gmail.com"
+     ```
+   - **Bước 2b — Đăng nhập tài khoản GitHub trên máy local:**
+     - **🪟 Windows:** Bộ cài Git đã có sẵn *Git Credential Manager*. Bạn có thể đăng nhập theo 1 trong 2 cách:
+       - *Cách 1 (Khuyên dùng — ngay trong Antigravity IDE / VS Code):* Bấm vào biểu tượng hình người (**Accounts**) ở góc dưới bên trái → chọn **Sign in with GitHub** → đăng nhập trên trình duyệt bằng tài khoản trung tâm (`upload10.uplus@gmail.com`) rồi bấm **Authorize**.
+       - *Cách 2 (Tự động bật khi push):* Lần đầu chạy `git push`, cửa sổ trình duyệt sẽ tự bật ra → chọn **Sign in with your browser** → đăng nhập tài khoản trung tâm (`upload10.uplus@gmail.com`) để lưu phiên đăng nhập vĩnh viễn trên máy.
+     - **🍎 macOS:** Đăng nhập GitHub trực tiếp ngay trong **Antigravity IDE / VS Code** (bấm biểu tượng tài khoản góc dưới bên trái → *Sign in with GitHub*) hoặc dùng GitHub CLI:
+       ```bash
+       brew install gh
+       gh auth login
+       ```
+       Sau đó lần lượt chọn `GitHub.com` → `HTTPS` → `Login with a web browser` và đăng nhập bằng tài khoản trung tâm (`upload10.uplus@gmail.com`) *(lưu ý: GitHub không còn hỗ trợ nhập mật khẩu trực tiếp trong Terminal Mac)*.
+   - **💡 Nếu bạn chưa rành thao tác này:** Đừng ngại, cứ nhắn trực tiếp cho **Antigravity** (*"Hỗ trợ mình cấu hình và đăng nhập GitHub trên máy này nhé"*), Antigravity sẽ kiểm tra và dẫn bạn từng bước!
 
 > [!IMPORTANT]
 > **Ngoại lệ — Nếu máy bạn đã đăng nhập sẵn tài khoản GitHub cá nhân từ trước:**  
@@ -89,8 +111,9 @@ git clone https://github.com/Uplusenglish/Uplus-Lyrictraining.git
 cd Uplus-Lyrictraining
 ```
 
-### Bước 3: Mở dự án bằng Antigravity IDE / VS Code
-- Mở thư mục `Uplus-Lyrictraining` vừa clone.
+### Bước 3: Mở dự án bằng Antigravity / VS Code
+- **Trên Antigravity:** Tạo một **Project mới** → bấm **Add Folder** → chọn thư mục `Uplus-Lyrictraining` vừa clone về máy.
+- **Trên VS Code (nếu dùng):** Chọn **File → Open Folder...** và mở thư mục `Uplus-Lyrictraining`.
 - Vì dự án đã tích hợp sẵn `.agents/skills/dictation-worksheet-creator/`, **AI trong Antigravity sẽ tự động nhận diện Skill** mà không cần cài đặt thêm gì!
 
 > [!TIP]
@@ -109,12 +132,14 @@ Mỗi khi cần thêm bài học mới hoặc chỉnh sửa, luôn đi theo đú
 1. git pull  ──▶  2. Nhờ AI tạo bài  ──▶  3. Chạy thử kiểm tra  ──▶  4. git push (Vercel tự deploy)
 ```
 
-### 🔹 Bước 1: Đồng bộ code mới nhất (`git pull`) — BẮT BUỘC
-Trước khi tạo bài mới, **luôn kéo bản mới nhất từ GitHub về** để tránh xung đột (đặc biệt là file `index.html`) khi nhiều người cùng làm việc:
+### 🔹 Bước 1: Đồng bộ code mới nhất (`git pull`) — BẮT BUỘC MỖI KHI LÀM BÀI MỚI
+Mỗi lần chuẩn bị tạo bài mới hoặc chỉnh sửa, **bắt buộc phải kéo bản mới nhất từ GitHub về máy** để cập nhật các bài đồng nghiệp vừa làm và tránh xung đột (đặc biệt là file `index.html`):
 
 ```powershell
 git pull origin main
 ```
+
+*(🤖 **Không biết dùng Git?** Bạn chỉ cần nhắn cho **Antigravity**: **"Pull code mới nhất về giúp mình nhé"** là Antigravity tự làm giúp luôn!)*
 
 ---
 
@@ -181,9 +206,9 @@ Sau đó mở trình duyệt vào `http://localhost:3000` (hoặc `http://localh
 
 ---
 
-### 🔹 Bước 4: Đẩy lên GitHub để tự động Deploy lên Vercel
+### 🔹 Bước 4: Lưu (`commit`) & Đẩy lên GitHub (`push`) để tự động Deploy lên Vercel
 
-Khi bài đã ổn, chạy 3 lệnh Git sau để lưu lịch sử và đưa bài lên mạng:
+Sau khi kiểm tra bài đã ổn, bạn **cần commit và push lên GitHub** thì bài mới được lưu lại và tự động xuất bản lên web:
 
 ```powershell
 git add .
@@ -191,7 +216,7 @@ git commit -m "Add lesson: <tên-bài-học>"
 git push origin main
 ```
 
-*(Hoặc bạn có thể nhắn trực tiếp cho AI: **"Kiểm tra `git status`, commit và push lên GitHub giúp mình nhé!"**).*
+*(🤖 **Không biết chạy lệnh Git?** Cứ nhắn trực tiếp cho **Antigravity**: **"Commit và push bài mới lên GitHub giúp mình nhé!"** — Antigravity sẽ tự kiểm tra `git status`, commit và đẩy lên cho bạn).*
 
 Sau khi `git push` thành công, **Vercel sẽ tự động nhận thay đổi từ GitHub và deploy bản mới trong khoảng 15–30 giây**.
 
@@ -233,7 +258,7 @@ File [`vercel.json`](./vercel.json) đã được cấu hình sẵn quy tắc đ
   - `Space`: Phát / Tạm dừng (khi không đặt con trỏ trong ô nhập chữ).
   - `Alt` *(Mac: `Option`)*: Nghe lại (tua lùi 7 giây).
   - `Tab`: Bỏ qua ô hiện tại và hiện đáp án đúng.
-  - `Enter`: Xác nhận từ vừa gõ.
+  - `Enter`: Xác nhận và chấm điểm từ vừa gõ (hệ thống chỉ chấm sau khi nhấn `Enter`).
 
 ---
 
