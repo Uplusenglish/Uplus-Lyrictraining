@@ -446,5 +446,21 @@
     🎧 Luyện nghe mỗi ngày — tiến bộ mỗi tuần · Made with ❤️
   </footer>
 
+  <script>
+    // Khi chạy thử trên máy local (python -m http.server / Live Server),
+    // tự động chuyển link gọn "/<slug>" sang "/lessons/<slug>.html" để tránh lỗi 404.
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1' || location.protocol === 'file:') {
+      document.querySelectorAll('a.lesson-card[href]').forEach(link => {
+        const href = link.getAttribute('href');
+        if (href && href.startsWith('/') && !href.startsWith('/lessons/') && !href.endsWith('.html')) {
+          const slug = href.replace(/^\/+|\/+$/g, '');
+          if (slug) {
+            link.setAttribute('href', (location.protocol === 'file:' ? 'lessons/' : '/lessons/') + slug + '.html');
+          }
+        }
+      });
+    }
+  </script>
+
 </body>
 </html>

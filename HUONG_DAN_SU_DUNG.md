@@ -236,14 +236,16 @@ Sau khi `git push` thành công, **Vercel sẽ tự động nhận thay đổi t
 > Nếu bạn deploy bằng CLI mà **quên `git push`**, thì ngay khi có người khác (hoặc chính bạn) push một commit mới lên GitHub, Vercel sẽ build lại theo code trên GitHub và **bài bạn deploy tay sẽ bị mất khỏi web**. Vì vậy hãy luôn ưu tiên đẩy qua Git!
 
 ### 🔗 Clean URL tự động (`vercel.json`)
-File [`vercel.json`](./vercel.json) đã được cấu hình sẵn quy tắc động:
+File [`vercel.json`](./vercel.json) đã được cấu hình sẵn `{ "handle": "filesystem" }` cùng các quy tắc động:
 ```json
-{ "src": "/([a-zA-Z0-9-]+)", "dest": "/lessons/$1.html" }
+{ "src": "^/lessons/([^/]+)/?$", "dest": "/lessons/$1.html" },
+{ "src": "^/([^/]+)\\.html$", "dest": "/lessons/$1.html" },
+{ "src": "^/([^/]+)/?$", "dest": "/lessons/$1.html" }
 ```
-👉 **Ý nghĩa:** Bạn **KHÔNG cần sửa `vercel.json`** mỗi khi thêm bài mới! Chỉ cần tạo file `lessons/ten-bai-hoc.html` (chỉ chứa chữ cái không dấu, số và dấu `-`), web sẽ tự động nhận đường dẫn gọn đẹp:
+👉 **Ý nghĩa:** Bạn **KHÔNG cần sửa `vercel.json`** mỗi khi thêm bài mới! Chỉ cần tạo file trong `lessons/` (khuyên dùng chuẩn `kebab-case` cho gọn đẹp, nhưng ngay cả khi lỡ có dấu `.`, `_` hay dấu `/` cuối link vẫn không bị lỗi 404):
 - File: `lessons/my-new-lesson.html`
 - Link truy cập: `https://<ten-mien-vercel>/my-new-lesson`
-- Link trong `index.html`: `<a href="/my-new-lesson" class="lesson-card">`
+- Link trong `index.html`: `<a href="/my-new-lesson" class="lesson-card">` *(khi test trên `localhost`, `index.html` tự động trỏ về `/lessons/my-new-lesson.html` nên bấm trực tiếp không bị 404)*
 
 ---
 
@@ -277,10 +279,9 @@ Nếu Git báo conflict (thường chỉ xảy ra ở `index.html` do 2 người
 **Cách xử lý:** Luôn xem qua **link Vercel** hoặc chạy máy chủ local (`python -m http.server 3000` trên Windows / `python3 -m http.server 3000` trên Mac / VS Code Live Server).
 
 ### 3. Mở link bài mới trên Vercel bị lỗi `404 NOT_FOUND`
-Kiểm tra 3 lý do phổ biến nhất:
-1. Tên file trong `lessons/` có chứa **dấu chấm (`.`), gạch dưới (`_`) hoặc khoảng trắng** không? (Rule trong `vercel.json` chỉ khớp `[a-zA-Z0-9-]`, ví dụ dùng `9-2-1.html` thay vì `9.2.1.html`).
-2. File đã được `git add`, `git commit`, và `git push origin main` thành công chưa?
-3. Kiểm tra thẻ `href` trong `index.html` có khớp chính xác tên file trong `lessons/` không (ví dụ `href="/9-2-1"` khớp `lessons/9-2-1.html`).
+Kiểm tra 2 lý do phổ biến nhất:
+1. File trong `lessons/` và `index.html` đã được `git add`, `git commit`, và `git push origin main` thành công chưa? (Đợi 15–30 giây để Vercel build xong).
+2. Kiểm tra thẻ `href` trong `index.html` có khớp chính xác tên file trong `lessons/` (kể cả chữ hoa/thường) không — ví dụ `href="/9-2-1"` phải khớp đúng `lessons/9-2-1.html`.
 
 ### 4. Đẩy nhầm file audio/video nặng hoặc file tạm lên Git?
 File [`.gitignore`](./.gitignore) đã tự động bỏ qua `.vercel/`, `yt-dlp.exe`, `*.mp3`, `*.m4a`, `*.wav`, `*.aac`. Trước khi commit, bạn nên chạy nhanh `git status` để chắc chắn chỉ commit các file HTML bài học và `index.html`.

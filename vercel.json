@@ -6,10 +6,10 @@
     { "src": "templates/*.html", "use": "@vercel/static" }
   ],
   "routes": [
-    { "src": "/", "dest": "/index.html" },
-    { "src": "/should-schoolchildren-have-jobs", "dest": "/lessons/should-schoolchildren-have-jobs.html" },
-    { "src": "/9-2-1", "dest": "/lessons/9-2-1.html" },
-    { "src": "/([a-zA-Z0-9-]+)", "dest": "/lessons/$1.html" },
-    { "src": "/(.*)", "dest": "/$1" }
+    { "src": "^/$", "dest": "/index.html" },
+    { "handle": "filesystem" },
+    { "src": "^/lessons/([^/]+)/?$", "dest": "/lessons/$1.html" },
+    { "src": "^/([^/]+)\\.html$", "dest": "/lessons/$1.html" },
+    { "src": "^/([^/]+)/?$", "dest": "/lessons/$1.html" }
   ]
 }
