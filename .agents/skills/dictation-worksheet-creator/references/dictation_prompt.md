@@ -740,7 +740,6 @@ TRANSCRIPT_DATA = [
             input.autocorrect = 'off';
             input.autocapitalize = 'off';
             input.spellcheck = false;
-            input.oninput = () => handleInput(input, segIdx, wIdx);
             input.onkeydown = (e) => handleKeyDown(e, input, segIdx, wIdx);
             div.appendChild(input);
           } else if (word.isSpeakerLabel) {
@@ -792,15 +791,7 @@ TRANSCRIPT_DATA = [
       if (firstBlank) firstBlank.focus();
     }
 
-    // ══ GRADING ══
-    function handleInput(input, segIdx, wIdx) {
-      const target = input.dataset.target;
-      const userVal = input.value.trim().toLowerCase();
-      if (userVal === target.toLowerCase()) {
-        markCorrect(input, segIdx, wIdx, true, null);
-      }
-    }
-
+    // ══ GRADING (Chỉ chấm khi nhấn Enter) ══
     function handleKeyDown(e, input, segIdx, wIdx) {
       if (e.key !== 'Enter') return;
       if (input.disabled) return;
@@ -808,6 +799,7 @@ TRANSCRIPT_DATA = [
 
       const target = input.dataset.target;
       const userWord = input.value.trim().toLowerCase();
+      if (!userWord) return;
       const targetLower = target.toLowerCase();
 
       if (userWord === targetLower) {
@@ -816,7 +808,7 @@ TRANSCRIPT_DATA = [
       }
 
       const threshold = target.length > 5 ? 2 : 1;
-      if (getLevenshteinDistance(userWord, targetLower) <= threshold && userWord.length > 0) {
+      if (getLevenshteinDistance(userWord, targetLower) <= threshold) {
         markCorrect(input, segIdx, wIdx, false, userWord);
         return;
       }
@@ -826,9 +818,14 @@ TRANSCRIPT_DATA = [
       void input.offsetWidth;
       input.classList.add('incorrect');
       input.disabled = true;
+      segments[segIdx].words[wIdx].isFilled = true;
       stats.missedOrSkipped++;
       addToVocab(target);
       updateStatsUI();
+
+      const allFilled = segments[segIdx].words.filter(w => w.isBlank).every(w => w.isFilled);
+      if (allFilled) segments[segIdx].isCompleted = true;
+
       resumePlayback(wIdx, segIdx);
     }
 

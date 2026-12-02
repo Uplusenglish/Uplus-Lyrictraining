@@ -517,7 +517,7 @@
     <a href="/" class="back-home-link">← Trang chủ</a>
     <!-- 1. THAY ĐỔI TIÊU ĐỀ TẠI ĐÂY -->
     <h1 class="header-title">15.4.2</h1>
-    <p class="header-instructions">Nghe video và điền từ còn thiếu. Video sẽ tự động dừng nếu bạn chưa điền kịp.</p>
+    <p class="header-instructions">Nghe video, điền từ còn thiếu và nhấn Enter để kiểm tra. Video sẽ tự động dừng nếu bạn chưa điền kịp.</p>
     <div class="controls-grid">
       <button class="btn-primary" id="btn-play-pause" onclick="togglePlay()">Phát</button>
       <button class="btn-secondary" onmousedown="event.preventDefault()" onclick="replaySegment()">Nghe lại (Alt)</button>
@@ -549,7 +549,7 @@
   <div class="main-content">
 
     <!-- Toast: pause hint -->
-    <div id="pause-hint">👉 Hãy điền đáp án hoặc ấn <strong>Bỏ qua (Tab)</strong> để nghe tiếp</div>
+    <div id="pause-hint">👉 Hãy điền đáp án rồi ấn <strong>Enter</strong> (hoặc ấn <strong>Bỏ qua (Tab)</strong>) để nghe tiếp</div>
 
     <!-- Dictation Area -->
     <div class="dictation-area">
@@ -1162,7 +1162,6 @@
             input.autocorrect = 'off';
             input.autocapitalize = 'off';
             input.spellcheck = false;
-            input.oninput = () => handleInput(input, segIdx, wIdx);
             input.onkeydown = (e) => handleKeyDown(e, input, segIdx, wIdx);
             div.appendChild(input);
           } else if (word.isSpeakerLabel) {
@@ -1229,15 +1228,7 @@
       if (firstBlank) firstBlank.focus();
     }
 
-    // ══ GRADING ══
-    function handleInput(input, segIdx, wIdx) {
-      const target = input.dataset.target;
-      const userVal = input.value.trim().toLowerCase();
-      if (userVal === target.toLowerCase()) {
-        markCorrect(input, segIdx, wIdx, true, null);
-      }
-    }
-
+    // ══ GRADING (Chỉ chấm khi nhấn Enter) ══
     function handleKeyDown(e, input, segIdx, wIdx) {
       if (e.key !== 'Enter') return;
       if (input.disabled) return;
@@ -1245,6 +1236,7 @@
 
       const target = input.dataset.target;
       const userWord = input.value.trim().toLowerCase();
+      if (!userWord) return;
       const targetLower = target.toLowerCase();
 
       if (userWord === targetLower) {
@@ -1253,7 +1245,7 @@
       }
 
       const threshold = target.length > 5 ? 2 : 1;
-      if (getLevenshteinDistance(userWord, targetLower) <= threshold && userWord.length > 0) {
+      if (getLevenshteinDistance(userWord, targetLower) <= threshold) {
         markCorrect(input, segIdx, wIdx, false, userWord);
         return;
       }
@@ -1263,9 +1255,14 @@
       void input.offsetWidth;
       input.classList.add('incorrect');
       input.disabled = true;
+      segments[segIdx].words[wIdx].isFilled = true;
       stats.missedOrSkipped++;
       addToVocab(target);
       updateStatsUI();
+
+      const allFilled = segments[segIdx].words.filter(w => w.isBlank).every(w => w.isFilled);
+      if (allFilled) segments[segIdx].isCompleted = true;
+
       resumePlayback(wIdx, segIdx);
     }
 

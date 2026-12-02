@@ -81,6 +81,7 @@ Khi người dùng nhấn Enter/chọn đáp án xong cho 1 blank:
 
 ## 7. GRADING
 
-- Exact match (onChange hoặc Enter) -> correct.
+- **Chỉ chấm đáp án khi người dùng nhấn `Enter`** (KHÔNG tự động chấm hoặc chấp nhận kết quả trong sự kiện `oninput` khi người dùng đang gõ). Nếu ô trống rỗng thì bỏ qua khi nhấn Enter.
+- Exact match khi nhấn Enter -> correct.
 - Khoảng cách Levenshtein <= 1 (từ ngắn) hoặc <= 2 (từ > 5 ký tự) khi nhấn Enter -> near-miss.
-- Sai -> `.incorrect`, disabled, shake animation, và trigger `resumePlayback`.
+- Sai -> `.incorrect`, disabled, `isFilled = true`, shake animation, và trigger `resumePlayback`.

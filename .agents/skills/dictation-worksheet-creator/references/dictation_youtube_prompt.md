@@ -302,7 +302,6 @@ Dưới đây là khung code chuẩn đã được tối ưu bảo mật và ch�
             const widthCh = Math.max(part.blank.length + 2, 6);
             input.style.width = `${widthCh * 0.75}rem`;
 
-            input.oninput = (e) => checkInput(e.target);
             input.onkeydown = (e) => handleKeyDown(e);
 
             contentEl.appendChild(input);
@@ -350,7 +349,12 @@ Dưới đây là khung code chuẩn đã được tối ưu bảo mật và ch�
     }
 
     function handleKeyDown(e) {
-      if (e.key === 'Enter' || e.key === 'Tab') {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        checkInput(e.target);
+        return;
+      }
+      if (e.key === 'Tab') {
         e.preventDefault();
         const inputs = Array.from(document.querySelectorAll('.blank-input'));
         const currentIdx = inputs.indexOf(e.target);
